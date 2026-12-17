@@ -24,7 +24,7 @@ rate-limited, expire or be revoked, so the chatbot dies after a while. Workers A
 | 1 | Workers AI binding + core call (dev Worker) | ✅ | `39fdfcb` |
 | 2 | Prompt + knowledge cleanup | ✅ | `b9f7322` |
 | 3 | Safety: limits, CORS, fallback | ✅ | `29d0335` |
-| 4 | Testing / evaluation | ✅ | `pending` |
+| 4 | Testing / evaluation | ✅ | `dc386c9` |
 | 5 | Frontend touch-ups (+ optional streaming) | ⬜ | – |
 | 6 | Production cutover | ⬜ | – |
 | 7 | Cleanup + docs | ⬜ | – |
