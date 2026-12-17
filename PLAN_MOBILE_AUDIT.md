@@ -11,7 +11,7 @@
 | 0 | Test setup + audit checklist | ✅ | `e29fde9` |
 | 1 | Shared components (Header, Footer, floating UI, modals) | ✅ | `e29fde9` |
 | 2 | Home (re-verify after the 2026 work) | ✅ | `ef221d4` |
-| 3 | Courses + Apply modal | ⬜ | – |
+| 3 | Courses + Apply modal | ✅ | `pending` |
 | 4 | Mentors + Mentor modal | ⬜ | – |
 | 5 | Achievements | ⬜ | – |
 | 6 | About | ⬜ | – |
@@ -60,9 +60,9 @@ Files: `Header.jsx`, `Footer.jsx`, `AnchorNavigation.jsx`, `FloatingChatLauncher
 - Status / Notes: ✅ Verified at 360 (also 360x640), 390, 414, 768 via iframe harness + scan.js; desktop ~1536 spot-checked (mentor arrows unchanged, no overflow). No horizontal scroll at any width; 0 images missing alt; inputs all >=16px; lightbox open/next/close works, body scroll lock released. Fixed: HoF filter chips 38px -> 44px on phones; HoF/mentor/toppers carousel dots got invisible 44px hit areas; lightbox close/prev/next 40->44px and action links 36->44px on phones; why-seagull card titles + course 'Apply Now' 12->14px; mentor/topper meta 11->12px; contact cards p-8 -> p-5 on phones (wider form fields); CTA call buttons 40->44px; Home contact phone numbers now tel: links; mentor/topper carousel arrows were clipped off-screen at 768-1023 (-left-20), now inset below lg. Not fixed (P3): hero 'NEW' pill 32px tall; first HoF banner loads eager below fold (intentional, cache warm); contact website link 22px; phone links 32px; 12px swipe hints/stat labels; CET popup expanded at 768 overlaps the NEW pill (Phase 1 component). `npm run build` passes (remaining eslint errors in Home.jsx are pre-existing unused vars).
 
 ## Phase 3 – Courses (`Courses.jsx`, `ApplyModal`)
-- [ ] Course cards grid, filters/tabs scroll horizontally.
-- [ ] Apply modal fits screen; fields, keyboard, submit and success state.
-- Status / Notes:
+- [x] Course cards grid, filters/tabs scroll horizontally.
+- [x] Apply modal fits screen; fields, keyboard, submit and success state.
+- Status / Notes: ✅ Verified at 360 (also 360x640), 390, 414, 768 via iframe harness + scan; desktop ~1536 spot-checked (cards/modal unchanged, no overflow). No horizontal scroll at any width; no filter tabs exist on this page (nothing to scroll); 6 cards kept as 1-col on phones but condensed (page 3576 -> 3098px at 390) since 2-col would be too narrow for titles/chips. Fixed in `Courses.jsx`: ApplyModal was nested in a z-10 stacking context so the sticky header, CET pill and chat launcher drew over it (P1) - now `createPortal` to body at z-[70] (also fixes Home); modal max-h 90dvh + internal scroll, p-5 on phones, 44px close button, Esc closes, body scroll lock (restored on close), sticky submit footer on phones, inputs text-base (16px), error text 14px, email field gained onBlur/required so its validation message actually shows. Types verified: text/tel/email. Backdrop click + Esc + close button verified; form NOT submitted (submit button rendered/enabled); success state checked by code only. Home apply modal verified to open/close. Not fixed (P3): modal success icon is an exclamation glyph; hero/cards from shared Header/CET pill items (12px CET title, nav links 38-42px) belong to Phase 1; phone validation requires digits only (no +/spaces). `npm run build` passes (1 pre-existing react-refresh lint error for exported COURSES).
 
 ## Phase 4 – Mentors (`Mentors.jsx`, `MentorCard`, `MentorModal`, `FilterTabs`)
 - [ ] Filter tabs become a horizontal scroll row.
@@ -120,3 +120,8 @@ Files: `Header.jsx`, `Footer.jsx`, `AnchorNavigation.jsx`, `FloatingChatLauncher
 | 14 | Home | Contact section cards p-8 squeeze form fields at 360; CTA call buttons 40px; phones not tappable | P2 | 2 | Phase 2 |
 | 15 | Home | Mentor/topper carousel arrows clipped off-screen at 768-1023 (-left-20) | P2 | 2 | Phase 2 |
 | 16 | Home | NEW pill 32px, website link 22px, phone links 32px, 12px hints, first HoF banner eager | P3 | 2 | not fixed |
+| 17 | Courses | ApplyModal rendered inside z-10 section: header, CET pill, chat launcher covered it (also on Home) | P1 | 3 | Phase 3 |
+| 18 | Courses | Modal: no max-height (overflowed short phones), close 24px, no Esc/scroll lock, 14px error text, submit could scroll off | P2 | 3 | Phase 3 |
+| 19 | Courses | Email field had no onBlur/required so its error never showed | P2 | 3 | Phase 3 |
+| 20 | Courses | Cards: 540px tall on phones (long single column), hero py-20/mb-20 too airy | P2 | 3 | Phase 3 |
+| 21 | Courses | Modal success icon is an exclamation mark; phone regex rejects +/spaces; success/error state of failed API shows nothing | P3 | 3 | not fixed |

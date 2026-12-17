@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import { sendApplication } from '../data/controllers';
@@ -86,6 +87,19 @@ export function ApplyModal({ course, isOpen, onClose }) {
       setTimeout(() => setFade(false), 300);
     }
   }, [isOpen]);
+
+  // Esc closes + lock body scroll while open
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    const onKey = (e) => { if (e.key === 'Escape') onClose && onClose(); };
+    document.addEventListener('keydown', onKey);
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.body.style.overflow = prev;
+    };
+  }, [isOpen, onClose]);
   
   if (!isOpen && !fade) return null;
   
@@ -128,19 +142,20 @@ export function ApplyModal({ course, isOpen, onClose }) {
     }
   };
   
-  return (
+  // Portal to <body> so the modal sits above the header, CET pill and chat launcher
+  return createPortal(
     <div
-      className={`fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50 transition-opacity duration-300 ${isOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'}`}
+      className={`fixed inset-0 z-[70] flex items-center justify-center bg-black bg-opacity-50 p-4 transition-opacity duration-300 ${isOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'}`}
       onClick={onClose}
     >
       <div
-        className={`relative bg-white rounded-2xl shadow-xl w-full max-w-lg mx-4 p-8 transition-all duration-300 font-display animate-fade-in ${isOpen ? 'scale-100 opacity-100' : 'scale-95 opacity-0'}`}
+        className={`relative bg-white rounded-2xl shadow-xl w-full max-w-lg max-h-[90vh] max-h-[90dvh] overflow-y-auto overscroll-contain p-5 sm:p-8 transition-all duration-300 font-display animate-fade-in ${isOpen ? 'scale-100 opacity-100' : 'scale-95 opacity-0'}`}
         style={{ borderRadius: 16, maxWidth: 600 }}
         onClick={e => e.stopPropagation()}
       >
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 text-gray-400 hover:text-grape transition-colors"
+          className="absolute top-1 right-1 sm:top-3 sm:right-3 w-11 h-11 flex items-center justify-center text-gray-400 hover:text-grape transition-colors"
           aria-label="Close modal"
         >
           <svg width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M6 6l12 12M6 18L18 6" /></svg>
@@ -148,8 +163,8 @@ export function ApplyModal({ course, isOpen, onClose }) {
         
         {!submitted ? (
           <>
-            <h2 className="text-2xl font-bold text-grape mb-2 font-display text-center">Apply for {course?.title}</h2>
-            <form className="mt-6 space-y-4" onSubmit={handleSubmit}>
+            <h2 className="text-xl sm:text-2xl font-bold text-grape mb-2 font-display text-center px-8 sm:px-0">Apply for {course?.title}</h2>
+            <form className="mt-4 sm:mt-6 space-y-4" onSubmit={handleSubmit}>
               <div>
                 <label className="block text-sm font-medium text-grape mb-1">Full Name *</label>
                 <input
@@ -159,10 +174,10 @@ export function ApplyModal({ course, isOpen, onClose }) {
                   onChange={handleChange}
                   onBlur={handleBlur}
                   required
-                  className={`w-full px-4 py-3 rounded-lg border ${errors.name && touched.name ? 'border-red-400' : 'border-gray-300'} focus:ring-2 focus:ring-african_violet focus:border-transparent transition-colors`}
+                  className={`w-full px-4 py-3 text-base rounded-lg border ${errors.name && touched.name ? 'border-red-400' : 'border-gray-300'} focus:ring-2 focus:ring-african_violet focus:border-transparent transition-colors`}
                   placeholder="Enter your full name"
                 />
-                {errors.name && touched.name && <div className="text-red-500 text-xs mt-1">Full Name is required</div>}
+                {errors.name && touched.name && <div className="text-red-500 text-sm mt-1">Full Name is required</div>}
               </div>
               
               <div>
@@ -174,10 +189,10 @@ export function ApplyModal({ course, isOpen, onClose }) {
                   onChange={handleChange}
                   onBlur={handleBlur}
                   required
-                  className={`w-full px-4 py-3 rounded-lg border ${errors.phone && touched.phone ? 'border-red-400' : 'border-gray-300'} focus:ring-2 focus:ring-african_violet focus:border-transparent transition-colors`}
+                  className={`w-full px-4 py-3 text-base rounded-lg border ${errors.phone && touched.phone ? 'border-red-400' : 'border-gray-300'} focus:ring-2 focus:ring-african_violet focus:border-transparent transition-colors`}
                   placeholder="Enter your phone number"
                 />
-                {errors.phone && touched.phone && <div className="text-red-500 text-xs mt-1">Valid phone number is required</div>}
+                {errors.phone && touched.phone && <div className="text-red-500 text-sm mt-1">Valid phone number is required</div>}
               </div>
               
               <div>
@@ -187,10 +202,12 @@ export function ApplyModal({ course, isOpen, onClose }) {
                   name="email"
                   value={form.email}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-african_violet focus:border-transparent transition-colors"
+                  onBlur={handleBlur}
+                  required
+                  className="w-full px-4 py-3 text-base rounded-lg border border-gray-300 focus:ring-2 focus:ring-african_violet focus:border-transparent transition-colors"
                   placeholder="Enter your email address"
                 />
-                {errors.email && touched.email && <div className="text-red-500 text-xs mt-1">Valid email is required</div>}
+                {errors.email && touched.email && <div className="text-red-500 text-sm mt-1">Valid email is required</div>}
               </div>
               
               <div>
@@ -199,12 +216,13 @@ export function ApplyModal({ course, isOpen, onClose }) {
                   name="message"
                   value={form.message}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-african_violet focus:border-transparent transition-colors resize-none"
-                  rows={4}
+                  className="w-full px-4 py-3 text-base rounded-lg border border-gray-300 focus:ring-2 focus:ring-african_violet focus:border-transparent transition-colors resize-none"
+                  rows={3}
                   placeholder="Your message or query..."
                 />
               </div>
               
+              <div className="sticky bottom-0 -mx-5 px-5 pb-1 pt-2 sm:static sm:mx-0 sm:p-0 bg-white">
               <button
                 type="submit"
                 className="w-full bg-grape text-white font-bold py-3 px-6 rounded-lg shadow-lg hover:bg-eminence hover:text-white transition-all duration-300 transform hover:scale-105"
@@ -212,6 +230,7 @@ export function ApplyModal({ course, isOpen, onClose }) {
               >
                 Submit Application
               </button>
+              </div>
             </form>
           </>
         ) : (
@@ -222,7 +241,8 @@ export function ApplyModal({ course, isOpen, onClose }) {
           </div>
         )}
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
 
@@ -264,14 +284,14 @@ function CourseCard({ course, onApply, onCardClick, animate, delay }) {
       <div className="absolute inset-0 bg-gradient-to-br from-african_violet/5 to-transparent rounded-2xl opacity-0 group-hover:opacity-100 transition-all duration-700 ease-out"></div>
       
       {/* Content */}
-      <div className="relative z-10 p-6 space-y-4 flex-1 flex flex-col">
+      <div className="relative z-10 p-5 sm:p-6 space-y-3 sm:space-y-4 flex-1 flex flex-col">
         <div>
-          <h3 className="text-2xl font-bold text-eminence mb-2 font-display group-hover:text-grape transition-all duration-500">{course.title}</h3>
+          <h3 className="text-xl sm:text-2xl font-bold text-eminence mb-1 sm:mb-2 font-display group-hover:text-grape transition-all duration-500">{course.title}</h3>
           <p className="text-african_violet font-medium">{course.classes}</p>
         </div>
         
         <div>
-          <h4 className="text-lg font-bold text-eminence mb-2">Subjects Covered:</h4>
+          <h4 className="text-base sm:text-lg font-bold text-eminence mb-2">Subjects Covered:</h4>
           <div className="flex flex-wrap gap-2">
             {course.subjects.map(subject => (
               <span key={subject} className="bg-african_violet/20 text-grape px-3 py-1 rounded-full text-sm font-medium group-hover:bg-grape/20 group-hover:text-eminence transition-all duration-500">
@@ -281,9 +301,9 @@ function CourseCard({ course, onApply, onCardClick, animate, delay }) {
           </div>
         </div>
         
-        <div className="grid grid-cols-2 gap-4 mb-4">
+        <div className="grid grid-cols-2 gap-4 sm:mb-4">
           <div>
-            <h4 className="text-lg font-bold text-eminence mb-1">Duration:</h4>
+            <h4 className="text-base sm:text-lg font-bold text-eminence mb-1">Duration:</h4>
             <p className="text-jet/70">{course.duration}</p>
           </div>
         </div>
@@ -292,13 +312,13 @@ function CourseCard({ course, onApply, onCardClick, animate, delay }) {
       </div>
       
       {/* Apply Button */}
-      <div className="relative z-10 p-6 pt-0">
+      <div className="relative z-10 p-5 sm:p-6 pt-0 sm:pt-0">
         <button
           onClick={e => {
             e.stopPropagation();
             onApply(course);
           }}
-          className="w-full bg-gradient-to-r from-grape to-eminence hover:from-eminence hover:to-grape text-white font-bold py-3 px-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-500 transform hover:scale-105 font-display group-hover:shadow-2xl"
+          className="w-full bg-gradient-to-r from-grape to-eminence hover:from-eminence hover:to-grape text-white font-bold py-3 min-h-[44px] px-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-500 transform hover:scale-105 font-display group-hover:shadow-2xl"
         >
           Apply Now
         </button>
@@ -330,7 +350,7 @@ function CoursesSection() {
   };
 
   return (
-    <section className="py-20 bg-african_violet/10 relative overflow-hidden" ref={sectionRef}>
+    <section className="py-12 sm:py-20 bg-african_violet/10 relative overflow-hidden" ref={sectionRef}>
       {/* Background Design Elements */}
       <div className="absolute top-10 left-8 w-24 h-24 bg-african_violet/20 rounded-full blur-lg animate-pulse"></div>
       <div className="absolute top-32 right-12 w-16 h-16 bg-grape/15 rounded-full blur-md animate-pulse" style={{ animationDelay: '1s' }}></div>
@@ -339,14 +359,14 @@ function CoursesSection() {
       <div className="absolute top-1/2 left-4 w-12 h-12 bg-grape/10 rounded-full blur-sm animate-pulse" style={{ animationDelay: '1.5s' }}></div>
       
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="text-center mb-20">
+        <div className="text-center mb-10 sm:mb-20">
           <h1 className="text-4xl md:text-6xl font-display font-black text-eminence mb-6">Our Courses</h1>
-          <p className="text-xl text-jet/70 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-lg sm:text-xl text-jet/70 max-w-2xl mx-auto leading-relaxed">
             Comprehensive preparation programs designed to help you excel in your academic journey
           </p>
         </div>
         
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-8">
           {COURSES.map((course, idx) => (
             <CourseCard
               key={course.id}
