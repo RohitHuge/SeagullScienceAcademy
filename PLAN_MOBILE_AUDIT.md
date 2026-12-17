@@ -8,8 +8,8 @@
 
 | Phase | Scope | Status | Commit |
 |---|---|---|---|
-| 0 | Test setup + audit checklist | ✅ | – |
-| 1 | Shared components (Header, Footer, floating UI, modals) | ✅ | pending |
+| 0 | Test setup + audit checklist | ✅ | `e29fde9` |
+| 1 | Shared components (Header, Footer, floating UI, modals) | ✅ | `e29fde9` |
 | 2 | Home (re-verify after the 2026 work) | ⬜ | – |
 | 3 | Courses + Apply modal | ⬜ | – |
 | 4 | Mentors + Mentor modal | ⬜ | – |
