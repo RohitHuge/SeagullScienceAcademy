@@ -17,6 +17,8 @@ const AI_TIMEOUT_MS = 25000;
 const ALLOWED_ORIGINS = new Set([
   "https://seagullacadmy.in",
   "https://www.seagullacadmy.in",
+  "https://seagullscienceacademy.pages.dev", // Cloudflare Pages production
+  "https://dev.seagullscienceacademy.pages.dev", // Cloudflare Pages dev branch
 ]);
 const LOCAL_ORIGIN = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
 

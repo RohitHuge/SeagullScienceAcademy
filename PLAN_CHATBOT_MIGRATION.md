@@ -129,3 +129,4 @@ rate-limited, expire or be revoked, so the chatbot dies after a while. Workers A
 | 2026-12-17 | Knowledge lives in `worker/knowledge.js` (imports site JSON/JS where possible); mentors follow `mentors.json` (8), site-published fees now allowed | Single source of truth; old prompt was stale (12 mentors, "no fees") |
 | 2026-12-17 | Rate limit 8 req/min/IP via Rate Limiting binding; limit/AI errors return 200 + `error` code | Protect 10k Neuron/day; frontend throws on non-2xx |
 | 2026-12-17 | CORS allowlist (seagullacadmy.in, www, localhost/127.0.0.1); bad Origin -> 403; no global daily valve yet | Pages hosting unconfirmed; valve needs KV/DO (follow-up) |
+| 2026-12-17 | CORS allowlist extended with `https://seagullscienceacademy.pages.dev` and `https://dev.seagullscienceacademy.pages.dev` (site is on Cloudflare Pages) | Owner-provided domains; exact origins only, no wildcard. Pages hosting now confirmed |
