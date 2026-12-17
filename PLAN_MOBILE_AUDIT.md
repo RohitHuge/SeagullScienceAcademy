@@ -10,7 +10,7 @@
 |---|---|---|---|
 | 0 | Test setup + audit checklist | ✅ | `e29fde9` |
 | 1 | Shared components (Header, Footer, floating UI, modals) | ✅ | `e29fde9` |
-| 2 | Home (re-verify after the 2026 work) | ⬜ | – |
+| 2 | Home (re-verify after the 2026 work) | ✅ | `pending` |
 | 3 | Courses + Apply modal | ⬜ | – |
 | 4 | Mentors + Mentor modal | ⬜ | – |
 | 5 | Achievements | ⬜ | – |
@@ -54,10 +54,10 @@ Files: `Header.jsx`, `Footer.jsx`, `AnchorNavigation.jsx`, `FloatingChatLauncher
 - Status / Notes: ✅ Verified at 360/390/414/768 (+1024/1100/1280 header fit) via iframe harness; desktop 1536 checked, no visual change. Header switch moved md→lg (nav gaps tightened below xl). Chat launcher only navigates to /contact (no floating widget); the ChatbotWidget is an inline card on Contact, so "full-screen" not applicable - capped height, 16px input, 44px send button instead. Not fixed (P3): CET pill and dock can still overlap on short desktop windows (pre-existing); Toast not live-tested (no safe trigger), checked by code. `npm run build` passes.
 
 ## Phase 2 – Home (re-verify)
-- [ ] Re-run the checklist at 360/390/414/768.
-- [ ] Contact section on Home: form layout and spacing.
-- [ ] Hero first screen on a short phone (360×640).
-- Status / Notes:
+- [x] Re-run the checklist at 360/390/414/768.
+- [x] Contact section on Home: form layout and spacing.
+- [x] Hero first screen on a short phone (360×640).
+- Status / Notes: ✅ Verified at 360 (also 360x640), 390, 414, 768 via iframe harness + scan.js; desktop ~1536 spot-checked (mentor arrows unchanged, no overflow). No horizontal scroll at any width; 0 images missing alt; inputs all >=16px; lightbox open/next/close works, body scroll lock released. Fixed: HoF filter chips 38px -> 44px on phones; HoF/mentor/toppers carousel dots got invisible 44px hit areas; lightbox close/prev/next 40->44px and action links 36->44px on phones; why-seagull card titles + course 'Apply Now' 12->14px; mentor/topper meta 11->12px; contact cards p-8 -> p-5 on phones (wider form fields); CTA call buttons 40->44px; Home contact phone numbers now tel: links; mentor/topper carousel arrows were clipped off-screen at 768-1023 (-left-20), now inset below lg. Not fixed (P3): hero 'NEW' pill 32px tall; first HoF banner loads eager below fold (intentional, cache warm); contact website link 22px; phone links 32px; 12px swipe hints/stat labels; CET popup expanded at 768 overlaps the NEW pill (Phase 1 component). `npm run build` passes (remaining eslint errors in Home.jsx are pre-existing unused vars).
 
 ## Phase 3 – Courses (`Courses.jsx`, `ApplyModal`)
 - [ ] Course cards grid, filters/tabs scroll horizontally.
@@ -113,3 +113,10 @@ Files: `Header.jsx`, `Footer.jsx`, `AnchorNavigation.jsx`, `FloatingChatLauncher
 | 7 | Shared | Footer: contact/quick links 20-40px tall; wrapped quick links had uneven left offset (space-x) | P2 | 1 | Phase 1 |
 | 8 | Shared | ChatbotWidget: unbounded height on phones, 14px input (iOS zoom), send button 40px | P2 | 1 | Phase 1 |
 | 9 | Shared | Toast: fixed top-4 right-4 sat over header/hamburger on mobile, no width cap on narrow screens, 24px close | P2 | 1 | Phase 1 |
+| 10 | Home | HoF filter chips 38px tall on phones | P2 | 2 | Phase 2 |
+| 11 | Home | Carousel dots (HoF, mentors, toppers) 10-12px tap targets | P2 | 2 | Phase 2 |
+| 12 | Home | Lightbox close/prev/next 40px, action links 36px on phones | P2 | 2 | Phase 2 |
+| 13 | Home | Card titles 12px (why-seagull, Apply Now), mentor/topper meta 11px | P2 | 2 | Phase 2 |
+| 14 | Home | Contact section cards p-8 squeeze form fields at 360; CTA call buttons 40px; phones not tappable | P2 | 2 | Phase 2 |
+| 15 | Home | Mentor/topper carousel arrows clipped off-screen at 768-1023 (-left-20) | P2 | 2 | Phase 2 |
+| 16 | Home | NEW pill 32px, website link 22px, phone links 32px, 12px hints, first HoF banner eager | P3 | 2 | not fixed |

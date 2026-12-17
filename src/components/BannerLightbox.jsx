@@ -86,7 +86,7 @@ export default function BannerLightbox({ items, index, onIndexChange, onClose })
               ref={closeRef}
               onClick={onClose}
               aria-label="Close"
-              className="absolute -top-2 -right-2 sm:-top-3 sm:-right-3 z-20 w-10 h-10 rounded-full bg-white text-eminence text-2xl leading-none shadow-lg hover:bg-gold focus:outline-none focus-visible:ring-4 focus-visible:ring-gold"
+              className="absolute -top-2 -right-2 sm:-top-3 sm:-right-3 z-20 w-11 h-11 sm:w-10 sm:h-10 rounded-full bg-white text-eminence text-2xl leading-none shadow-lg hover:bg-gold focus:outline-none focus-visible:ring-4 focus-visible:ring-gold"
             >
               ×
             </button>
@@ -96,14 +96,14 @@ export default function BannerLightbox({ items, index, onIndexChange, onClose })
                 <button
                   onClick={() => go(-1)}
                   aria-label="Previous banner"
-                  className="absolute left-1 sm:-left-14 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white/90 text-eminence text-xl shadow-lg hover:bg-gold focus:outline-none focus-visible:ring-4 focus-visible:ring-gold"
+                  className="absolute left-1 sm:-left-14 top-1/2 -translate-y-1/2 z-20 w-11 h-11 sm:w-10 sm:h-10 rounded-full bg-white/90 text-eminence text-xl shadow-lg hover:bg-gold focus:outline-none focus-visible:ring-4 focus-visible:ring-gold"
                 >
                   ‹
                 </button>
                 <button
                   onClick={() => go(1)}
                   aria-label="Next banner"
-                  className="absolute right-1 sm:-right-14 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white/90 text-eminence text-xl shadow-lg hover:bg-gold focus:outline-none focus-visible:ring-4 focus-visible:ring-gold"
+                  className="absolute right-1 sm:-right-14 top-1/2 -translate-y-1/2 z-20 w-11 h-11 sm:w-10 sm:h-10 rounded-full bg-white/90 text-eminence text-xl shadow-lg hover:bg-gold focus:outline-none focus-visible:ring-4 focus-visible:ring-gold"
                 >
                   ›
                 </button>
@@ -143,7 +143,7 @@ export default function BannerLightbox({ items, index, onIndexChange, onClose })
               <Link
                 to="/achievements"
                 onClick={onClose}
-                className="inline-flex items-center gap-1 px-4 py-2 rounded-full bg-gold text-eminence font-bold text-sm hover:bg-amber-300 focus:outline-none focus-visible:ring-4 focus-visible:ring-white"
+                className="inline-flex items-center gap-1 px-4 py-3 sm:py-2 rounded-full bg-gold text-eminence font-bold text-sm hover:bg-amber-300 focus:outline-none focus-visible:ring-4 focus-visible:ring-white"
               >
                 View all achievements →
               </Link>
@@ -151,7 +151,7 @@ export default function BannerLightbox({ items, index, onIndexChange, onClose })
                 href={`https://wa.me/?text=${encodeURIComponent(shareText)}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 px-4 py-2 rounded-full bg-[#25D366] text-white font-bold text-sm hover:brightness-110 focus:outline-none focus-visible:ring-4 focus-visible:ring-white"
+                className="inline-flex items-center gap-1 px-4 py-3 sm:py-2 rounded-full bg-[#25D366] text-white font-bold text-sm hover:brightness-110 focus:outline-none focus-visible:ring-4 focus-visible:ring-white"
               >
                 Share on WhatsApp
               </a>

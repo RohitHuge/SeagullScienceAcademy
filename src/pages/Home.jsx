@@ -538,7 +538,7 @@ const Home = () => {
                     
                     {/* Interactive CTA button */}
                     <div className="pt-0 sm:pt-3">
-                      <span className="inline-flex items-center space-x-1 sm:space-x-2 text-african_violet font-semibold text-xs sm:text-base group-hover:text-grape transition-all duration-500 ease-out transform group-hover:translate-x-1">
+                      <span className="inline-flex items-center space-x-1 sm:space-x-2 text-african_violet font-semibold text-sm sm:text-base group-hover:text-grape transition-all duration-500 ease-out transform group-hover:translate-x-1">
                         <span>Apply Now</span>
                         <ArrowRightIcon className="w-4 h-4 group-hover:translate-x-2 transition-all duration-500 ease-out" />
                       </span>
@@ -620,7 +620,7 @@ const Home = () => {
                     </div>
                     
                     {/* Feature text with enhanced typography */}
-                    <h3 className="font-display font-semibold text-xs sm:text-lg leading-snug text-jet group-hover:text-eminence transition-all duration-500 ease-out transform group-hover:translate-y-[-2px]">
+                    <h3 className="font-display font-semibold text-sm sm:text-lg leading-snug text-jet group-hover:text-eminence transition-all duration-500 ease-out transform group-hover:translate-y-[-2px]">
                       {feature.text}
                     </h3>
                   </div>
@@ -663,7 +663,7 @@ const Home = () => {
                   <img src={m.photo} alt={m.name} loading="lazy" className="w-24 h-24 rounded-xl object-cover border-2 border-african_violet/30 bg-african_violet/10" />
                   <h3 className="mt-2 font-display font-bold text-sm text-jet leading-tight">{m.name}</h3>
                   <p className="text-african_violet font-semibold text-xs mt-0.5">{m.subject}</p>
-                  <p className="text-jet/60 text-[11px] mt-0.5">{m.experience}</p>
+                  <p className="text-jet/60 text-xs mt-0.5">{m.experience}</p>
                 </div>
               ))}
             </div>
@@ -674,7 +674,7 @@ const Home = () => {
               {/* Navigation arrows */}
               <button
                 onClick={prevMentorSlide}
-                className="absolute -left-20 top-1/3 -translate-y-1/2 bg-white text-jet border border-gray-200 p-3 rounded-full shadow-lg hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-african_violet transition-all duration-200 z-20"
+                className="absolute left-1 lg:-left-20 top-1/3 -translate-y-1/2 bg-white text-jet border border-gray-200 p-3 rounded-full shadow-lg hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-african_violet transition-all duration-200 z-20"
                 aria-label="Previous mentors"
               >
                 <ChevronLeftIcon className="w-6 h-6" />
@@ -682,7 +682,7 @@ const Home = () => {
               
               <button
                 onClick={nextMentorSlide}
-                className="absolute -right-20 top-1/3 -translate-y-1/2 bg-white text-jet border border-gray-200 p-3 rounded-full shadow-lg hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-african_violet transition-all duration-200 z-20"
+                className="absolute right-1 lg:-right-20 top-1/3 -translate-y-1/2 bg-white text-jet border border-gray-200 p-3 rounded-full shadow-lg hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-african_violet transition-all duration-200 z-20"
                 aria-label="Next mentors"
               >
                 <ChevronRightIcon className="w-6 h-6" />
@@ -774,7 +774,7 @@ const Home = () => {
                   <button
                     key={index}
                     onClick={() => setCurrentMentorSlide(index)}
-                    className={`w-3 h-3 rounded-full transition-all duration-200 ${
+                    className={`relative w-3 h-3 rounded-full transition-all duration-200 before:content-[''] before:absolute before:-inset-y-4 before:-inset-x-1 ${
                       index === currentMentorSlide ? 'bg-african_violet' : 'bg-gray-300'
                     }`}
                     aria-label={`Go to mentor group ${index + 1}`}
@@ -819,7 +819,7 @@ const Home = () => {
                 <div key={a.id} className="snap-start flex-none w-[42%] min-w-[150px] bg-white rounded-2xl shadow-md border-b-4 border-gold p-3 flex flex-col items-center text-center">
                   <img src={a.image} alt={a.name} loading="lazy" className="w-20 h-20 rounded-full object-cover border-4 border-grape/70 bg-african_violet/10" />
                   <h3 className="mt-2 font-display font-bold text-sm text-grape leading-tight">{a.name}</h3>
-                  <p className="text-jet/60 text-[11px] mt-0.5 leading-tight">{a.exam}</p>
+                  <p className="text-jet/60 text-xs mt-0.5 leading-tight">{a.exam}</p>
                   <span className="mt-1.5 px-3 py-0.5 rounded-full bg-gold text-grape text-sm font-bold">{a.score}</span>
                 </div>
               ))}
@@ -831,7 +831,7 @@ const Home = () => {
               {/* Navigation arrows */}
               <button
                 onClick={() => setCurrentAchievementSlide((prev) => (prev - 1 + Math.ceil(achievements.length / 4)) % Math.ceil(achievements.length / 4))}
-                className="absolute -left-20 top-1/3 -translate-y-1/2 bg-white text-jet border border-gray-200 p-3 rounded-full shadow-lg hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-african_violet transition-all duration-200 z-20"
+                className="absolute left-1 lg:-left-20 top-1/3 -translate-y-1/2 bg-white text-jet border border-gray-200 p-3 rounded-full shadow-lg hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-african_violet transition-all duration-200 z-20"
                 aria-label="Previous achievements"
               >
                 <ChevronLeftIcon className="w-6 h-6" />
@@ -839,7 +839,7 @@ const Home = () => {
               
               <button
                 onClick={() => setCurrentAchievementSlide((prev) => (prev + 1) % Math.ceil(achievements.length / 4))}
-                className="absolute -right-20 top-1/3 -translate-y-1/2 bg-white text-jet border border-gray-200 p-3 rounded-full shadow-lg hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-african_violet transition-all duration-200 z-20"
+                className="absolute right-1 lg:-right-20 top-1/3 -translate-y-1/2 bg-white text-jet border border-gray-200 p-3 rounded-full shadow-lg hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-african_violet transition-all duration-200 z-20"
                 aria-label="Next achievements"
               >
                 <ChevronRightIcon className="w-6 h-6" />
@@ -929,7 +929,7 @@ const Home = () => {
                   <button
                     key={index}
                     onClick={() => setCurrentAchievementSlide(index)}
-                    className={`w-3 h-3 rounded-full transition-all duration-200 ${
+                    className={`relative w-3 h-3 rounded-full transition-all duration-200 before:content-[''] before:absolute before:-inset-y-4 before:-inset-x-1 ${
                       index === currentAchievementSlide ? 'bg-african_violet' : 'bg-gray-300'
                     }`}
                     aria-label={`Go to achievement group ${index + 1}`}
@@ -966,7 +966,7 @@ const Home = () => {
                 contactInView ? 'translate-x-0 opacity-100' : '-translate-x-10 opacity-0'
               }`}>
                 {/* Contact Info Card */}
-                <div className="bg-white rounded-xl shadow-lg p-8 border-l-4 border-gold">
+                <div className="bg-white rounded-xl shadow-lg p-5 sm:p-8 border-l-4 border-gold">
                   <h3 className="text-2xl font-bold text-grape mb-4">Get in Touch</h3>
                   <div className="space-y-4">
                     <div className="flex items-center gap-3">
@@ -991,7 +991,7 @@ const Home = () => {
                         <p className="font-semibold text-grape">Phone</p>
                         <div className="space-y-1">
                           {homeData.footer.phones.map(phone => (
-                            <p key={phone} className="text-jet/70">{phone}</p>
+                            <p key={phone}><a href={`tel:${phone.replace(/\s/g, '')}`} className="inline-block py-1 text-jet/70 hover:text-grape">{phone}</a></p>
                           ))}
                         </div>
                       </div>
@@ -1014,7 +1014,7 @@ const Home = () => {
                 </div>
                 
                 {/* Quote Card */}
-                <div className="bg-gradient-to-br from-grape to-eminence rounded-xl shadow-lg p-8 text-white relative overflow-hidden flex-1">
+                <div className="bg-gradient-to-br from-grape to-eminence rounded-xl shadow-lg p-5 sm:p-8 text-white relative overflow-hidden flex-1">
                   {/* Background Pattern */}
                   <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full -translate-y-16 translate-x-16"></div>
                   <div className="absolute bottom-0 left-0 w-24 h-24 bg-gold/20 rounded-full translate-y-12 -translate-x-12"></div>
@@ -1050,7 +1050,7 @@ const Home = () => {
               <div className={`transition-all duration-700 ${
                 contactInView ? 'translate-x-0 opacity-100' : 'translate-x-10 opacity-0'
               }`}>
-                <div className="bg-white rounded-xl shadow-lg p-8 border-r-4 border-gold h-full">
+                <div className="bg-white rounded-xl shadow-lg p-5 sm:p-8 border-r-4 border-gold h-full">
                   <h3 className="text-2xl font-bold text-grape mb-6">Send us a Message</h3>
                   <form className="space-y-4" onSubmit={handleContactSubmit}>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -1149,7 +1149,7 @@ const Home = () => {
                   <a
                     key={phone}
                     href={`tel:${phone}`}
-                    className="flex items-center space-x-2 bg-white text-eminence hover:bg-gray-100 px-4 sm:px-6 py-2.5 sm:py-3 rounded-lg font-medium text-sm sm:text-base transition-all duration-200 ease-out transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-african_violet"
+                    className="flex items-center space-x-2 bg-white text-eminence hover:bg-gray-100 px-4 sm:px-6 py-3 rounded-lg font-medium text-sm sm:text-base transition-all duration-200 ease-out transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-african_violet"
                     aria-label={`Call ${phone}`}
                   >
                     <PhoneIcon className="w-5 h-5" />

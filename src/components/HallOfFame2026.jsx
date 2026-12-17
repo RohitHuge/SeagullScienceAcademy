@@ -122,7 +122,7 @@ export default function HallOfFame2026() {
               role="tab"
               aria-selected={filter === s}
               onClick={() => changeFilter(s)}
-              className={`px-4 py-2 rounded-full text-sm font-semibold transition-colors focus:outline-none focus-visible:ring-4 focus-visible:ring-african_violet ${
+              className={`min-h-[44px] sm:min-h-0 px-4 py-2 rounded-full text-sm font-semibold transition-colors focus:outline-none focus-visible:ring-4 focus-visible:ring-african_violet ${
                 filter === s ? 'bg-grape text-white shadow-md' : 'bg-white text-eminence border border-african_violet/50 hover:bg-african_violet/20'
               }`}
             >
@@ -227,7 +227,7 @@ export default function HallOfFame2026() {
                 key={t.id}
                 onClick={() => goMobile(i)}
                 aria-label={`Go to ${t.name}`}
-                className={`h-2.5 rounded-full transition-all ${i === active ? 'w-6 bg-grape' : 'w-2.5 bg-african_violet/60'}`}
+                className={`relative h-2.5 rounded-full transition-all before:content-[''] before:absolute before:-inset-y-4 before:-inset-x-1 ${i === active ? 'w-6 bg-grape' : 'w-2.5 bg-african_violet/60'}`}
               />
             ))}
           </div>
