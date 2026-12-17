@@ -38,11 +38,11 @@ const MentorCard = ({ mentor, onViewProfile, animate, delay }) => {
       {/* Background pattern on hover */}
       <div className="absolute inset-0 bg-gradient-to-br from-african_violet/5 to-transparent rounded-lg opacity-0 group-hover:opacity-100 transition-all duration-500 ease-out"></div>
       
-      <div className="relative z-10 p-6">
+      <div className="relative z-10 p-3 sm:p-6">
         {/* Photo Section */}
         <div className="flex justify-center mb-4">
           <div className="relative">
-            <div className="w-24 h-24 rounded-2xl overflow-hidden ring-4 ring-african_violet/30 group-hover:ring-african_violet/50 transition-all duration-300">
+            <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden ring-4 ring-african_violet/30 group-hover:ring-african_violet/50 transition-all duration-300">
               {!imageLoaded && (
                 <div className="w-full h-full bg-gradient-to-br from-african_violet/20 to-grape/20 animate-pulse flex items-center justify-center">
                   <div className="text-african_violet text-2xl font-bold">
@@ -51,6 +51,7 @@ const MentorCard = ({ mentor, onViewProfile, animate, delay }) => {
                 </div>
               )}
               <img
+                loading="lazy"
                 src={mentor.photo}
                 alt={`${mentor.name} - ${mentor.subject} Mentor`}
                 className={`w-full h-full object-cover transition-opacity duration-300 ${
@@ -67,14 +68,14 @@ const MentorCard = ({ mentor, onViewProfile, animate, delay }) => {
 
         {/* Content */}
         <div className="text-center">
-          <h3 className="text-xl font-bold text-jet mb-2 group-hover:text-grape transition-colors duration-300">
+          <h3 className="text-base sm:text-xl font-bold text-jet mb-1 sm:mb-2 leading-tight group-hover:text-grape transition-colors duration-300">
             {mentor.name}
           </h3>
-          <h4 className="text-lg font-bold text-jet mb-2 group-hover:text-grape transition-colors duration-300">{mentor.experience}</h4>
-          <p className="text-african_violet font-semibold mb-2 group-hover:text-eminence transition-colors duration-300">
+          <h4 className="text-sm sm:text-lg font-bold text-jet mb-1 sm:mb-2 group-hover:text-grape transition-colors duration-300">{mentor.experience}</h4>
+          <p className="text-sm sm:text-base text-african_violet font-semibold mb-1 sm:mb-2 group-hover:text-eminence transition-colors duration-300">
             {mentor.subject}
           </p>
-                          <p className="text-jet/70 text-sm mb-4 overflow-hidden text-ellipsis" style={{ display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical' }}>
+                          <p className="text-jet/70 text-sm mb-3 sm:mb-4 overflow-hidden text-ellipsis" style={{ display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical' }}>
                   {mentor.qualification}
                 </p>
         </div>
@@ -85,7 +86,7 @@ const MentorCard = ({ mentor, onViewProfile, animate, delay }) => {
             e.stopPropagation();
             onViewProfile(mentor);
           }}
-          className="w-full bg-grape hover:bg-eminence text-white font-semibold py-2 px-4 rounded-lg transition-all duration-300 transform hover:scale-102 active:scale-98 focus:outline-none focus:ring-2 focus:ring-african_violet focus:ring-offset-2 group-hover:shadow-lg"
+          className="w-full bg-grape hover:bg-eminence text-white font-semibold min-h-[44px] py-2 px-4 rounded-lg transition-all duration-300 transform hover:scale-102 active:scale-98 focus:outline-none focus:ring-2 focus:ring-african_violet focus:ring-offset-2 group-hover:shadow-lg"
         >
           View Profile
         </button>

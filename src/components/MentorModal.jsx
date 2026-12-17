@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { XMarkIcon } from '@heroicons/react/24/outline';
 
 const MentorModal = ({ mentor, isOpen, onClose }) => {
@@ -40,9 +41,9 @@ const MentorModal = ({ mentor, isOpen, onClose }) => {
 
   if (!isOpen) return null;
 
-  return (
+  return createPortal(
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 backdrop-blur-sm bg-black/50"
+      className="fixed inset-0 z-[70] flex items-center justify-center p-4 backdrop-blur-sm bg-black/50"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
@@ -51,14 +52,14 @@ const MentorModal = ({ mentor, isOpen, onClose }) => {
     >
       <div
         ref={modalRef}
-        className="relative bg-white rounded-xl shadow-xl max-w-lg w-full max-h-[90vh] overflow-y-auto"
+        className="relative bg-white rounded-xl shadow-xl max-w-lg w-full max-h-[90vh] max-h-[90dvh] overflow-y-auto overscroll-contain"
         onClick={(e) => e.stopPropagation()}
         tabIndex="-1"
       >
         {/* Close Button */}
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 z-10 p-2 rounded-full bg-white/80 hover:bg-white text-gray-600 hover:text-grape transition-all duration-200 transform hover:scale-110 focus:outline-none focus:ring-2 focus:ring-african_violet"
+          className="absolute top-2 right-2 sm:top-4 sm:right-4 z-10 w-11 h-11 flex items-center justify-center rounded-full bg-white/80 hover:bg-white text-gray-600 hover:text-grape transition-all duration-200 transform hover:scale-110 focus:outline-none focus:ring-2 focus:ring-african_violet"
           aria-label="Close modal"
         >
           <XMarkIcon className="w-5 h-5" />
@@ -94,7 +95,7 @@ const MentorModal = ({ mentor, isOpen, onClose }) => {
         </div>
 
         {/* Content */}
-        <div className="p-6 pt-8">
+        <div className="p-5 sm:p-6 pt-8">
           {/* Name and Subject */}
           <div className="text-center mb-6">
             <h2 
@@ -129,7 +130,7 @@ const MentorModal = ({ mentor, isOpen, onClose }) => {
               {mentor.achievements.map((achievement, index) => (
                 <li key={index} className="flex items-start gap-3">
                   <div className="w-2 h-2 bg-african_violet rounded-full mt-2 flex-shrink-0"></div>
-                  <span className="text-jet/80 text-sm leading-relaxed">
+                  <span className="text-jet/80 text-sm sm:text-sm leading-relaxed">
                     {achievement}
                   </span>
                 </li>
@@ -139,7 +140,7 @@ const MentorModal = ({ mentor, isOpen, onClose }) => {
         </div>
 
         {/* Footer */}
-        <div className="px-6 pb-6">
+        <div className="px-5 sm:px-6 pb-5 sm:pb-6">
           <button
             onClick={onClose}
             className="w-full bg-grape hover:bg-eminence text-white font-semibold py-3 px-6 rounded-lg transition-all duration-300 transform hover:scale-105 active:scale-95 focus:outline-none focus:ring-2 focus:ring-african_violet focus:ring-offset-2"
@@ -148,7 +149,8 @@ const MentorModal = ({ mentor, isOpen, onClose }) => {
           </button>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 };
 

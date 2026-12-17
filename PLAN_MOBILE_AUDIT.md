@@ -12,7 +12,7 @@
 | 1 | Shared components (Header, Footer, floating UI, modals) | ✅ | `e29fde9` |
 | 2 | Home (re-verify after the 2026 work) | ✅ | `ef221d4` |
 | 3 | Courses + Apply modal | ✅ | `74226f2` |
-| 4 | Mentors + Mentor modal | ⬜ | – |
+| 4 | Mentors + Mentor modal | ✅ | `pending` |
 | 5 | Achievements | ⬜ | – |
 | 6 | About | ⬜ | – |
 | 7 | Gallery | ⬜ | – |
@@ -65,9 +65,9 @@ Files: `Header.jsx`, `Footer.jsx`, `AnchorNavigation.jsx`, `FloatingChatLauncher
 - Status / Notes: ✅ Verified at 360 (also 360x640), 390, 414, 768 via iframe harness + scan; desktop ~1536 spot-checked (cards/modal unchanged, no overflow). No horizontal scroll at any width; no filter tabs exist on this page (nothing to scroll); 6 cards kept as 1-col on phones but condensed (page 3576 -> 3098px at 390) since 2-col would be too narrow for titles/chips. Fixed in `Courses.jsx`: ApplyModal was nested in a z-10 stacking context so the sticky header, CET pill and chat launcher drew over it (P1) - now `createPortal` to body at z-[70] (also fixes Home); modal max-h 90dvh + internal scroll, p-5 on phones, 44px close button, Esc closes, body scroll lock (restored on close), sticky submit footer on phones, inputs text-base (16px), error text 14px, email field gained onBlur/required so its validation message actually shows. Types verified: text/tel/email. Backdrop click + Esc + close button verified; form NOT submitted (submit button rendered/enabled); success state checked by code only. Home apply modal verified to open/close. Not fixed (P3): modal success icon is an exclamation glyph; hero/cards from shared Header/CET pill items (12px CET title, nav links 38-42px) belong to Phase 1; phone validation requires digits only (no +/spaces). `npm run build` passes (1 pre-existing react-refresh lint error for exported COURSES).
 
 ## Phase 4 – Mentors (`Mentors.jsx`, `MentorCard`, `MentorModal`, `FilterTabs`)
-- [ ] Filter tabs become a horizontal scroll row.
-- [ ] Mentor grid 2-col; modal scrolls and closes.
-- Status / Notes:
+- [x] Filter tabs become a horizontal scroll row.
+- [x] Mentor grid 2-col; modal scrolls and closes.
+- Status / Notes: ✅ Verified at 360 (also 360x640), 390, 414, 768 via iframe harness + scan; desktop ~1536 spot-checked (3-col grid, centered wrapped filters unchanged). No horizontal scroll at any width; 0 small tap targets / 0 text <14px in main; images all load. Fixed: filter tabs now a single swipe row on phones (snap, hidden scrollbar, bleeds to screen edge, 46px tall; wrap+centered from sm up; tap filter verified); grid 2-col on phones with compact card (p-3, 80px photo, 16px name, 44px View Profile) - page 4387 -> 2413px at 360; hero/section padding and h1 reduced on phones; card images lazy. MentorModal: createPortal to body at z-[70] (was z-50 inside page, so sticky header/CET pill drew over it), 90dvh + internal scroll, 44px close button, p-5 on phones. Esc, backdrop click and close verified, body scroll lock released. Not fixed (P3): chat launcher still floats over the lowest card row (shared); hover scale on cards on touch; qualification text clamped to 2 lines; modal photo header fixed 192px. `npm run build` passes.
 
 ## Phase 5 – Achievements (`Achievements.jsx`)
 - [ ] Hall of Fame 2026 block on this page (already reused).
@@ -125,3 +125,6 @@ Files: `Header.jsx`, `Footer.jsx`, `AnchorNavigation.jsx`, `FloatingChatLauncher
 | 19 | Courses | Email field had no onBlur/required so its error never showed | P2 | 3 | Phase 3 |
 | 20 | Courses | Cards: 540px tall on phones (long single column), hero py-20/mb-20 too airy | P2 | 3 | Phase 3 |
 | 21 | Courses | Modal success icon is an exclamation mark; phone regex rejects +/spaces; success/error state of failed API shows nothing | P3 | 3 | not fixed |
+| 22 | Mentors | MentorModal nested under page stacking (z-50): header/CET pill covered it; 36px close button; no dvh cap | P1 | 4 | Phase 4 |
+| 23 | Mentors | Filter tabs wrapped to 3 rows on phones; grid 1 column (4387px page); hero py-20/text-4xl too large; View Profile 40px | P2 | 4 | Phase 4 |
+| 24 | Mentors | Chat launcher overlaps last card row; card hover-scale on touch; fixed-height modal header | P3 | 4 | not fixed |

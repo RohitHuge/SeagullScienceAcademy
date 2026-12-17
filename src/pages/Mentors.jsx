@@ -143,7 +143,7 @@ export default function Mentors() {
       
       <main>
         {/* Hero Section */}
-        <section className="py-20 bg-gradient-to-br from-grape via-eminence to-purple-900 relative overflow-hidden">
+        <section className="py-12 sm:py-20 bg-gradient-to-br from-grape via-eminence to-purple-900 relative overflow-hidden">
           {/* Background Design Elements */}
           <div className="absolute top-10 left-8 w-24 h-24 bg-african_violet/20 rounded-full blur-lg animate-pulse"></div>
           <div className="absolute top-32 right-12 w-16 h-16 bg-white/15 rounded-full blur-md animate-pulse" style={{ animationDelay: '1s' }}></div>
@@ -152,10 +152,10 @@ export default function Mentors() {
           
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div className="text-center">
-              <h1 className="text-4xl md:text-6xl font-black text-white mb-6 animate-fade-in">
+              <h1 className="text-3xl sm:text-4xl md:text-6xl font-black text-white mb-6 animate-fade-in">
                 Our Expert Mentors
               </h1>
-              <p className="text-xl text-white/90 max-w-2xl mx-auto leading-relaxed animate-fade-in" style={{ animationDelay: '0.2s' }}>
+              <p className="text-base sm:text-xl text-white/90 max-w-2xl mx-auto leading-relaxed animate-fade-in" style={{ animationDelay: '0.2s' }}>
                 Meet the dedicated faculty who guide our students to success in NEET, JEE, and other competitive exams
               </p>
             </div>
@@ -163,7 +163,7 @@ export default function Mentors() {
         </section>
 
         {/* Mentors Section */}
-        <section className="py-20 bg-african_violet/10 relative overflow-hidden" ref={sectionRef}>
+        <section className="py-10 sm:py-20 bg-african_violet/10 relative overflow-hidden" ref={sectionRef}>
           {/* Background Design Elements */}
           <div className="absolute top-10 left-8 w-24 h-24 bg-african_violet/20 rounded-full blur-lg animate-pulse"></div>
           <div className="absolute top-32 right-12 w-16 h-16 bg-grape/15 rounded-full blur-md animate-pulse" style={{ animationDelay: '1s' }}></div>
@@ -181,7 +181,7 @@ export default function Mentors() {
             {/* Mentors Grid */}
             <div 
               id="mentors-grid"
-              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+              className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6"
               role="tabpanel"
               aria-label={`Showing ${filteredMentors.length} mentors in ${activeFilter === 'all' ? 'all subjects' : activeFilter}`}
             >
