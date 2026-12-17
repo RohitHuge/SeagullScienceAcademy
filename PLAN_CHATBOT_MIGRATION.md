@@ -25,7 +25,7 @@ rate-limited, expire or be revoked, so the chatbot dies after a while. Workers A
 | 2 | Prompt + knowledge cleanup | ✅ | `b9f7322` |
 | 3 | Safety: limits, CORS, fallback | ✅ | `29d0335` |
 | 4 | Testing / evaluation | ✅ | `dc386c9` |
-| 5 | Frontend touch-ups (+ optional streaming) | ⬜ | – |
+| 5 | Frontend touch-ups (+ optional streaming) | ✅ (streaming deferred) | pending |
 | 6 | Production cutover | 🔄 Worker deployed; website merge + UI test pending | – |
 | 7 | Cleanup + docs | ⬜ | – |
 
@@ -105,11 +105,15 @@ rate-limited, expire or be revoked, so the chatbot dies after a while. Workers A
   - Dev servers started for this phase were stopped (an older unrelated workerd on :8788, PID 5936, pre-existed and was left alone). Nothing deployed.
 
 ## Phase 5 – Frontend touch-ups
-- [ ] Point `src/data/chatbot.js` to the dev Worker for testing (env var `VITE_CHATBOT_WORKER_URL`).
-- [ ] Verify widget on phone and desktop: typing indicator, error state, long replies, scroll.
-- [ ] (Optional) Streaming replies via SSE for faster-feeling answers.
-- [ ] (Optional) Suggested-question chips ("Fees?", "How to apply?", "2026 toppers").
+- [x] Point `src/data/chatbot.js` to the dev Worker for testing (env var `VITE_CHATBOT_WORKER_URL`). (Override kept; tests ran against the live Worker instead.)
+- [x] Verify widget on phone and desktop: typing indicator, error state, long replies, scroll.
+- [ ] (Optional) Streaming replies via SSE — **deferred, needs Worker change + redeploy.**
+- [x] Suggested-question chips (5 chips, shown until the first user message).
 - Notes / Results:
+  - `askBot`: only `Content-Type` header; history = last 8 real turns as `{role,text}` (greeting flagged `canned`, error messages flagged and excluded); reads body on any status, uses `reply` (+ `error` code, e.g. RATE_LIMITED/AI_ERROR/AI_TIMEOUT); network/403/5xx/timeout (30 s AbortController) -> friendly bot message with +91 9096705353 (`error:"NETWORK_ERROR"`), never throws.
+  - Widget: bot messages via `react-markdown` (no raw HTML, custom list/bold/link styling), error replies amber-styled, RATE_LIMITED -> input+send+chips disabled for 60 s with "Please wait Ns" (placeholder + notice), disabled while loading, textarea (Enter sends, Shift+Enter newline, auto-grow, 16px), trim + 500-char limit, counter from 400, chips >=40px tall and horizontally scrollable on phones, send button 44px, 80vh cap kept, auto-scroll incl. typing indicator.
+  - Browser tests (live Worker, ~14 calls): chip tap PASS; typed English PASS; Marathi PASS (Marathi reply); long reply with lists/bold PASS (note: a 300-token reply was cut mid-word "**Sandip" by Worker `max_tokens`, so Worker may want a higher cap or shorter-answer rule); rate limit PASS (cooldown shown after 9th send, re-enabled after 60 s); offline (fetch overridden to reject) PASS (amber message with phone, no throw); console errors none; chat widget fits at 360/390/768 and desktop. Page-level horizontal overflow on `/contact` at phone widths comes from the Google Map card (pre-existing, not the widget; chip row scrolls inside its own container).
+  - Contact.jsx not changed. Follow-ups: streaming (Worker), possibly raise Worker `max_tokens`.
 
 ## Phase 6 – Production cutover
 - [x] Deploy to `seagull-chatbot` (user confirmed 2026-12-17). Version `583a7f13-8c0c-4969-971e-31c43c6058c7`; previous (Gemini) version `9249de37-47d4-460e-9aa0-8ca5d2f8f99d` = rollback point.
@@ -141,4 +145,5 @@ rate-limited, expire or be revoked, so the chatbot dies after a while. Workers A
 | 2026-12-17 | Rate limit 8 req/min/IP via Rate Limiting binding; limit/AI errors return 200 + `error` code | Protect 10k Neuron/day; frontend throws on non-2xx |
 | 2026-12-17 | CORS allowlist (seagullacadmy.in, www, localhost/127.0.0.1); bad Origin -> 403; no global daily valve yet | Pages hosting unconfirmed; valve needs KV/DO (follow-up) |
 | 2026-12-17 | CORS allowlist extended with `https://seagullscienceacademy.pages.dev` and `https://dev.seagullscienceacademy.pages.dev` (site is on Cloudflare Pages) | Owner-provided domains; exact origins only, no wildcard. Pages hosting now confirmed |
+| 2026-12-17 | Phase 5: `askBot` never throws, shows Worker `reply` for error codes, 60 s client cooldown on RATE_LIMITED; streaming deferred | Worker returns 200+friendly reply; streaming needs Worker change/redeploy (out of scope) |
 | 2026-12-17 | Phase 4: ship `@cf/google/gemma-4-26b-a4b-it` (no change) | Best safety (6/6 injection/off-topic), 15.9 Neurons/chat (~630 chats/day); 70B ~3.7x cost and failed injection, 8B invents facts |
