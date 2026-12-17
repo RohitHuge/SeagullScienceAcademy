@@ -13,7 +13,7 @@
 | 2 | Home (re-verify after the 2026 work) | ✅ | `ef221d4` |
 | 3 | Courses + Apply modal | ✅ | `74226f2` |
 | 4 | Mentors + Mentor modal | ✅ | `09fdeae` |
-| 5 | Achievements | ⬜ | – |
+| 5 | Achievements | ✅ | pending |
 | 6 | About | ⬜ | – |
 | 7 | Gallery | ⬜ | – |
 | 8 | Contact (forms) | ⬜ | – |
@@ -70,10 +70,10 @@ Files: `Header.jsx`, `Footer.jsx`, `AnchorNavigation.jsx`, `FloatingChatLauncher
 - Status / Notes: ✅ Verified at 360 (also 360x640), 390, 414, 768 via iframe harness + scan; desktop ~1536 spot-checked (3-col grid, centered wrapped filters unchanged). No horizontal scroll at any width; 0 small tap targets / 0 text <14px in main; images all load. Fixed: filter tabs now a single swipe row on phones (snap, hidden scrollbar, bleeds to screen edge, 46px tall; wrap+centered from sm up; tap filter verified); grid 2-col on phones with compact card (p-3, 80px photo, 16px name, 44px View Profile) - page 4387 -> 2413px at 360; hero/section padding and h1 reduced on phones; card images lazy. MentorModal: createPortal to body at z-[70] (was z-50 inside page, so sticky header/CET pill drew over it), 90dvh + internal scroll, 44px close button, p-5 on phones. Esc, backdrop click and close verified, body scroll lock released. Not fixed (P3): chat launcher still floats over the lowest card row (shared); hover scale on cards on touch; qualification text clamped to 2 lines; modal photo header fixed 192px. `npm run build` passes.
 
 ## Phase 5 – Achievements (`Achievements.jsx`)
-- [ ] Hall of Fame 2026 block on this page (already reused).
-- [ ] Stats section, 2025 student carousel, testimonials: stack or swipe cleanly.
-- [ ] Auto-scrolling carousel is touch-friendly.
-- Status / Notes:
+- [x] Hall of Fame 2026 block on this page (already reused).
+- [x] Stats section, 2025 student carousel, testimonials: stack or swipe cleanly.
+- [x] Auto-scrolling carousel is touch-friendly.
+- Status / Notes: ✅ Verified at 360 (also 360x640), 390, 414, 768 via iframe harness + scan; desktop 1500 spot-checked (no overflow, md+ layouts untouched); Home still renders (72 imgs, STUDENT_ACHIEVEMENTS still exported). No horizontal scroll at any width; 0 images missing alt; no console errors. HoF block renders correctly here (Phase 2 fixes); page then continues with its own h1 'Our Achievements' - two big headings back to back, acceptable (P3, not changed). Fixed in `Achievements.jsx`: carousel JS touch handlers (set scrollLeft from touchmove, fought native swipe) removed - native overflow scroll used; auto-scroll now loops at scrollWidth/2 (old loop width ignored card margins), keeps its position after manual swipe/arrows, pauses on touch and resumes 2.5s after touch end, disabled for prefers-reduced-motion; permanent scrollbar under carousel hidden; testimonial arrows 44->48px, dots got 44px hit areas; TestimonialModal: createPortal to body z-[70] (section transform trapped it under header), Esc + body scroll lock, 90dvh scroll, 44px close, p-5 on phones; achievement cards/headings/section padding condensed on phones (page 5475 -> 5098px at 390); card images lazy. Carousel arrows are hidden below sm (swipe only). Not fixed (P3): testimonial/mentor-style images are Cloudinary (no randomuser.me placeholders found on this page); HoF 12px stat labels and its dots (shared HoF/Phase 2); 4 testimonial cards per group still a long column; STUDENT_ACHIEVEMENTS has duplicate people per exam; react-refresh lint error for the data export (pre-existing). `npm run build` passes.
 
 ## Phase 6 – About (`About.jsx`)
 - [ ] Sections stack, timeline/team images, placeholder `randomuser.me` photos reviewed (replace or flag).
@@ -128,3 +128,7 @@ Files: `Header.jsx`, `Footer.jsx`, `AnchorNavigation.jsx`, `FloatingChatLauncher
 | 22 | Mentors | MentorModal nested under page stacking (z-50): header/CET pill covered it; 36px close button; no dvh cap | P1 | 4 | Phase 4 |
 | 23 | Mentors | Filter tabs wrapped to 3 rows on phones; grid 1 column (4387px page); hero py-20/text-4xl too large; View Profile 40px | P2 | 4 | Phase 4 |
 | 24 | Mentors | Chat launcher overlaps last card row; card hover-scale on touch; fixed-height modal header | P3 | 4 | not fixed |
+| 25 | Achievements | Carousel: touchmove handler set scrollLeft manually (fights native swipe), loop width ignored margins, no reduced-motion handling, visible scrollbar | P2 | 5 | Phase 5 |
+| 26 | Achievements | TestimonialModal inside transformed section: header/CET pill covered it; 24px close, no Esc/scroll lock/dvh cap | P1 | 5 | Phase 5 |
+| 27 | Achievements | Testimonial dots 12px, arrows 44px; 4 achievement cards p-6/text-2xl made a 1685px column; hero/section py-16 | P2 | 5 | Phase 5 |
+| 28 | Achievements | Back-to-back large headings (Hall of Fame + Our Achievements); 4 testimonials stacked per group; HoF 12px labels | P3 | 5 | not fixed |

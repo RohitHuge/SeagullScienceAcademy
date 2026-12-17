@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import { Helmet, HelmetProvider } from 'react-helmet-async';
@@ -148,6 +149,7 @@ function StudentAchievementCard({ student }) {
           <img
             src={student.image}
             alt={student.name}
+            loading="lazy"
             className="w-[96px] h-[96px] rounded-full object-cover"
           />
         </div>
@@ -162,7 +164,6 @@ function StudentAchievementCard({ student }) {
 function StudentAchievementsCarousel() {
   const containerRef = useRef();
   const [isPaused, setIsPaused] = useState(false);
-  const [scrollLeft, setScrollLeft] = useState(0);
   const [cardWidth, setCardWidth] = useState(300);
   const [visibleCards, setVisibleCards] = useState(3);
   const sectionRef = useRef();
@@ -187,25 +188,47 @@ function StudentAchievementsCarousel() {
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
-  // Auto-scroll logic
+  // Respect prefers-reduced-motion: no auto-scroll, user swipes/uses arrows
+  const reducedMotion = useRef(
+    typeof window !== 'undefined' && window.matchMedia
+      ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      : false
+  );
+  const posRef = useRef(0);
+  const resumeTimer = useRef(null);
+
+  // Auto-scroll logic (loops at half of scrollWidth because cards are duplicated)
   useEffect(() => {
-    if (!inView || isPaused) return;
+    if (!inView || isPaused || reducedMotion.current) return;
     const interval = setInterval(() => {
-      if (!containerRef.current) return;
-      const totalWidth = cardWidth * STUDENT_ACHIEVEMENTS.length;
-      let nextScroll = containerRef.current.scrollLeft + 1.5;
-      if (nextScroll >= totalWidth) {
-        nextScroll = 0;
-      }
-      containerRef.current.scrollLeft = nextScroll;
-      setScrollLeft(nextScroll);
+      const el = containerRef.current;
+      if (!el) return;
+      // pick up manual scroll position (swipe/arrows) before continuing
+      if (Math.abs(el.scrollLeft - posRef.current) > 3) posRef.current = el.scrollLeft;
+      const half = el.scrollWidth / 2;
+      let next = posRef.current + 1.5;
+      if (half > 0 && next >= half) next -= half;
+      posRef.current = next;
+      el.scrollLeft = next;
     }, 16);
     return () => clearInterval(interval);
-  }, [isPaused, inView, cardWidth]);
+  }, [isPaused, inView]);
 
-  // Pause on hover/touch
-  const pause = () => setIsPaused(true);
-  const resume = () => setIsPaused(false);
+  useEffect(() => () => clearTimeout(resumeTimer.current), []);
+
+  // Pause on hover/touch; after a touch resume only once momentum scrolling has settled
+  const pause = () => {
+    clearTimeout(resumeTimer.current);
+    setIsPaused(true);
+  };
+  const resume = () => {
+    clearTimeout(resumeTimer.current);
+    setIsPaused(false);
+  };
+  const resumeAfterTouch = () => {
+    clearTimeout(resumeTimer.current);
+    resumeTimer.current = setTimeout(() => setIsPaused(false), 2500);
+  };
 
   // Manual scroll
   const scrollBy = (dir) => {
@@ -214,45 +237,18 @@ function StudentAchievementsCarousel() {
     containerRef.current.scrollBy({ left: dir * amount, behavior: 'smooth' });
   };
 
-  // Touch/swipe support
-  useEffect(() => {
-    let startX = 0;
-    let scrollStart = 0;
-    const el = containerRef.current;
-    if (!el) return;
-    const onTouchStart = (e) => {
-      pause();
-      startX = e.touches[0].clientX;
-      scrollStart = el.scrollLeft;
-    };
-    const onTouchMove = (e) => {
-      const dx = startX - e.touches[0].clientX;
-      el.scrollLeft = scrollStart + dx;
-    };
-    const onTouchEnd = () => {
-      resume();
-    };
-    el.addEventListener('touchstart', onTouchStart);
-    el.addEventListener('touchmove', onTouchMove);
-    el.addEventListener('touchend', onTouchEnd);
-    return () => {
-      el.removeEventListener('touchstart', onTouchStart);
-      el.removeEventListener('touchmove', onTouchMove);
-      el.removeEventListener('touchend', onTouchEnd);
-    };
-  }, [containerRef, cardWidth]);
-
   // Duplicate cards for seamless looping
   const cards = [...STUDENT_ACHIEVEMENTS, ...STUDENT_ACHIEVEMENTS];
 
   return (
     <section
       ref={sectionRef}
-      className={`py-16 bg-african_violet/10 transition-all duration-700 ${inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
+      className={`py-12 sm:py-16 bg-african_violet/10 transition-all duration-700 ${inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
     >
+      <style>{'.ach-carousel::-webkit-scrollbar{display:none}'}</style>
       <div className="max-w-6xl mx-auto px-6">
         <div className="text-center mb-6">
-          <h2 className="text-4xl md:text-5xl font-display font-bold text-eminence mb-2">Individual Student Achievements</h2>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-eminence mb-2">Individual Student Achievements</h2>
           <div className="text-lg md:text-xl text-jet/70 mb-4">Our toppers and their proud scores</div>
         </div>
         <div className="relative">
@@ -268,12 +264,13 @@ function StudentAchievementsCarousel() {
           {/* Carousel */}
           <div
             ref={containerRef}
-            className="flex overflow-x-auto no-scrollbar py-4"
-            style={{ scrollBehavior: 'smooth' }}
+            className="ach-carousel flex overflow-x-auto py-4"
+            style={{ scrollbarWidth: 'none', msOverflowStyle: 'none', WebkitOverflowScrolling: 'touch' }}
             onMouseEnter={pause}
             onMouseLeave={resume}
             onTouchStart={pause}
-            onTouchEnd={resume}
+            onTouchEnd={resumeAfterTouch}
+            onTouchCancel={resumeAfterTouch}
           >
             {cards.map((student, idx) => (
               <StudentAchievementCard key={student.id + '-' + idx} student={student} />
@@ -296,28 +293,42 @@ function StudentAchievementsCarousel() {
 
 function AchievementCard({ achievement }) {
   return (
-    <div className="bg-white rounded-2xl shadow-lg p-6 hover:shadow-xl transition-all duration-300 transform hover:scale-[1.02] border border-gray-100 border-b-4 border-b-gold">
-      <div className="flex items-start justify-between mb-4">
+    <div className="bg-white rounded-2xl shadow-lg p-5 sm:p-6 hover:shadow-xl transition-all duration-300 transform hover:scale-[1.02] border border-gray-100 border-b-4 border-b-gold">
+      <div className="flex items-start justify-between mb-3 sm:mb-4">
         <div className="text-4xl">{achievement.icon}</div>
         <span className="bg-african_violet/20 text-grape px-3 py-1 rounded-full text-sm font-bold">
           {achievement.year}
         </span>
       </div>
-      <h3 className="text-2xl font-bold text-eminence mb-3 font-display">{achievement.title}</h3>
+      <h3 className="text-xl sm:text-2xl font-bold text-eminence mb-2 sm:mb-3 font-display">{achievement.title}</h3>
       <p className="text-jet/70 leading-relaxed">{achievement.description}</p>
     </div>
   );
 }
 
 function TestimonialModal({ testimonial, isOpen, onClose }) {
-  if (!isOpen) return null;
+  // Esc closes + lock body scroll while open
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKey = (e) => { if (e.key === 'Escape') onClose(); };
+    document.addEventListener('keydown', onKey);
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.body.style.overflow = prev;
+    };
+  }, [isOpen, onClose]);
 
-  return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4" onClick={onClose}>
-      <div className="bg-white rounded-2xl p-8 max-w-md w-full mx-4 relative animate-fade-in" onClick={e => e.stopPropagation()}>
+  if (!isOpen || !testimonial) return null;
+
+  // Portal to body: the section's transform would otherwise trap this fixed overlay under the sticky header
+  return createPortal(
+    <div className="fixed inset-0 bg-black bg-opacity-50 z-[70] flex items-center justify-center p-4" onClick={onClose}>
+      <div role="dialog" aria-modal="true" className="bg-white rounded-2xl p-5 sm:p-8 max-w-md w-full max-h-[90dvh] overflow-y-auto relative animate-fade-in" onClick={e => e.stopPropagation()}>
         <button 
           onClick={onClose}
-          className="absolute top-4 right-4 text-gray-500 hover:text-grape transition-colors"
+          className="absolute top-1 right-1 sm:top-3 sm:right-3 w-11 h-11 flex items-center justify-center text-gray-500 hover:text-grape transition-colors"
           aria-label="Close modal"
         >
           <svg width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -326,11 +337,12 @@ function TestimonialModal({ testimonial, isOpen, onClose }) {
         </button>
         
         <div className="space-y-6">
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-4 pr-8">
             <img 
               src={testimonial.image} 
               alt={testimonial.name} 
-              className="w-20 h-20 rounded-full object-cover border-4 border-gold" 
+              loading="lazy"
+              className="w-20 h-20 rounded-full object-cover border-4 border-gold flex-shrink-0" 
             />
             <div>
               <h3 className="text-xl font-bold text-grape font-display">{testimonial.name}</h3>
@@ -351,7 +363,8 @@ function TestimonialModal({ testimonial, isOpen, onClose }) {
           </div>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
 
@@ -363,7 +376,7 @@ function TestimonialCard({ testimonial, onCardClick }) {
 
   return (
     <div 
-      className="bg-white rounded-2xl shadow-lg p-6 hover:shadow-xl transition-all duration-300 transform hover:scale-[1.02] cursor-pointer border border-gray-100 hover:border-gold border-b-4 border-b-gold"
+      className="bg-white rounded-2xl shadow-lg p-5 sm:p-6 hover:shadow-xl transition-all duration-300 transform hover:scale-[1.02] cursor-pointer border border-gray-100 hover:border-gold border-b-4 border-b-gold"
       onClick={onCardClick}
     >
       <div className="space-y-4">
@@ -371,6 +384,7 @@ function TestimonialCard({ testimonial, onCardClick }) {
           <img 
             src={testimonial.image} 
             alt={testimonial.name} 
+            loading="lazy"
             className="w-20 h-20 rounded-full object-cover border-4 border-gold flex-shrink-0" 
           />
           <div className="flex-1">
@@ -404,11 +418,11 @@ function AchievementsSection() {
   return (
     <section
       ref={sectionRef}
-      className={`py-16 bg-african_violet/10 transition-all duration-700 ${inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
+      className={`py-12 sm:py-16 bg-african_violet/10 transition-all duration-700 ${inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
     >
       <div className="max-w-6xl mx-auto px-6">
-        <div className="text-center mb-12">
-          <h1 className="text-4xl md:text-5xl font-display font-bold text-eminence mb-4">Our Achievements</h1>
+        <div className="text-center mb-8 sm:mb-12">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-eminence mb-4">Our Achievements</h1>
           <p className="text-lg md:text-xl text-jet/70 mb-6">Celebrating our students' and academy's milestones</p>
           <div className="w-24 h-1 bg-gold mx-auto rounded-full"></div>
         </div>
@@ -486,11 +500,11 @@ function TestimonialsSection() {
   return (
     <section
       ref={sectionRef}
-      className={`py-16 bg-white transition-all duration-700 ${inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
+      className={`py-12 sm:py-16 bg-white transition-all duration-700 ${inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
     >
       <div className="max-w-6xl mx-auto px-6">
         <div className="text-center mb-12">
-          <h2 className="text-4xl md:text-5xl font-display font-bold text-eminence mb-4">What Our Students Say</h2>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-eminence mb-4">What Our Students Say</h2>
           <div className="w-24 h-1 bg-gold mx-auto rounded-full mb-4"></div>
           <p className="text-jet/70">Hear from our successful students</p>
         </div>
@@ -507,13 +521,17 @@ function TestimonialsSection() {
                   setIsTransitioning(false);
                 }, 300);
               }}
-              className={`w-3 h-3 rounded-full transition-all duration-300 ${
-                index === currentGroupIndex 
-                  ? 'bg-grape scale-125' 
-                  : 'bg-gray-300 hover:bg-gray-400'
-              }`}
+              className="relative w-3 h-3 flex items-center justify-center before:content-[''] before:absolute before:-inset-4"
               aria-label={`Go to testimonial group ${index + 1}`}
-            />
+            >
+              <span
+                className={`block w-3 h-3 rounded-full transition-all duration-300 ${
+                  index === currentGroupIndex
+                    ? 'bg-grape scale-125'
+                    : 'bg-gray-300 hover:bg-gray-400'
+                }`}
+              />
+            </button>
           ))}
         </div>
 
@@ -521,7 +539,7 @@ function TestimonialsSection() {
         <div className="flex justify-between items-center mb-6">
           <button
             onClick={goToPrevGroup}
-            className="bg-white shadow-lg p-3 rounded-full border border-gray-200 hover:bg-african_violet/10 hover:text-grape transition-colors"
+            className="bg-white shadow-lg w-12 h-12 flex items-center justify-center rounded-full border border-gray-200 hover:bg-african_violet/10 hover:text-grape transition-colors"
             aria-label="Previous testimonials"
           >
             <svg width="24" height="24" fill="none" stroke="#6600a6" strokeWidth="2">
@@ -535,7 +553,7 @@ function TestimonialsSection() {
           
           <button
             onClick={goToNextGroup}
-            className="bg-white shadow-lg p-3 rounded-full border border-gray-200 hover:bg-african_violet/10 hover:text-grape transition-colors"
+            className="bg-white shadow-lg w-12 h-12 flex items-center justify-center rounded-full border border-gray-200 hover:bg-african_violet/10 hover:text-grape transition-colors"
             aria-label="Next testimonials"
           >
             <svg width="24" height="24" fill="none" stroke="#6600a6" strokeWidth="2">
