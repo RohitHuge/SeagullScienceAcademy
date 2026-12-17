@@ -56,7 +56,7 @@ export const COURSES = [
     title: 'MHT-CET Crash Course',
     classes: '12th Standard',
     subjects: ['Mathematics', 'Science', 'English'],
-    fee: '₹20,000/year',
+    fee: '₹8,999 – ₹11,999',
     duration: '2 month',
     description: 'Intensive MHT-CET crash course for quick preparation.'
   },

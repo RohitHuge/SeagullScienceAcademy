@@ -25,12 +25,12 @@ const COURSES = [
   ["MHT-CET Integrated Course", "11th-12th", "PCM", "Rs 35,000", "2 years", "Board + MHT-CET prep for engineering aspirants"],
   ["MHT-CET (12th & droppers)", "12th & droppers", "PCB", "Rs 35,000", "2 years", "MHT-CET focused prep"],
   ["Foundation for 9 & 10", "9th-10th", "PCMB", "Rs 35,000/year", "1 year", "Strong foundation for 9th-10th"],
-  ["MHT-CET Crash Course", "12th", "Maths, Science, English", "Rs 20,000", "2 months", "Intensive quick-prep"],
+  ["MHT-CET Crash Course 2026", "12th", "PCM / PCB / PCMB", "Rs 8,999 (PCM), Rs 8,999 (PCB), Rs 11,999 (PCMB)", "2 months", "Intensive quick-prep"],
 ];
 
-// SOURCE: src/components/CETCrashCoursePopup.jsx (CET Crash Course 2026 popup)
+// SOURCE: src/components/CETCrashCoursePopup.jsx (CET Crash Course 2026 popup). Owner-confirmed 2026-12-17: these are the crash course prices (an older Rs 20,000 figure was removed).
 const CRASH =
-  "CET Crash Course 2026 (popup on site): fees PCM Rs 8,999, PCB Rs 8,999, PCMB Rs 11,999. Includes printed notes + 20 modules, 4 CET books, mock tests (online + offline), recorded lectures, complete 11th-12th syllabus, 8 hours daily lectures, doubt solving, limited students. The Courses page also lists a MHT-CET Crash Course at Rs 20,000; if asked about crash-course fees, give both as shown and suggest confirming by phone.";
+  "CET Crash Course 2026: fees PCM Rs 8,999, PCB Rs 8,999, PCMB Rs 11,999. Includes printed notes + 20 modules, 4 CET books, mock tests (online + offline), recorded lectures, complete 11th-12th syllabus, 8 hours daily lectures, doubt solving, limited students.";
 
 // SOURCE: src/data/home.json -> sections[id=why].bullets
 const WHY =

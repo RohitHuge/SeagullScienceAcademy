@@ -178,7 +178,7 @@ async function handle(request, env, log) {
     const result = await withTimeout(
       env.AI.run(model, {
         messages,
-        max_tokens: 300,
+        max_tokens: 450,
         temperature: 0.4,
         chat_template_kwargs: { enable_thinking: false },
       }),
