@@ -46,7 +46,7 @@ const Header = () => {
       </a>
 
       <header
-        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-200 ease-out ${
+        className={`fixed top-0 left-0 right-0 z-[55] transition-all duration-200 ease-out ${
           isScrolled ? 'bg-grape/95 backdrop-blur-sm shadow-lg' : 'bg-grape'
         }`}
       >
@@ -56,16 +56,16 @@ const Header = () => {
             <div className="flex-shrink-0">
               <a
                 href="/"
-                className="flex items-center text-white font-display font-bold text-xl hover:opacity-90 transition-opacity focus:outline-none focus:ring-2 focus:ring-african_violet rounded"
+                className="flex items-center text-white font-display font-bold text-base min-[400px]:text-lg sm:text-xl hover:opacity-90 transition-opacity focus:outline-none focus:ring-2 focus:ring-african_violet rounded"
               >
-                <img src="/logo.png" alt="Seagull Science Academy Logo" className="h-9 w-9 mr-2" />
+                <img src="/logo.png" alt="Seagull Science Academy Logo" className="h-9 w-9 mr-2 flex-shrink-0" />
                 Seagull Science Academy
               </a>
             </div>
 
             {/* Desktop Navigation */}
-            <nav className="hidden md:block">
-              <div className="ml-6 flex items-baseline space-x-6">
+            <nav className="hidden lg:block">
+              <div className="ml-4 xl:ml-6 flex items-baseline space-x-3 xl:space-x-6">
                 {navLinks.map((link) => (
                   <a
                     key={link.name}
@@ -80,7 +80,7 @@ const Header = () => {
             </nav>
 
             {/* CTA Button */}
-            <div className="hidden md:block">
+            <div className="hidden lg:block">
               <a
                 href="/courses"
                 className="bg-white text-grape hover:bg-gray-100 focus:ring-2 focus:ring-african_violet px-4 py-2 rounded-md text-sm font-medium transition-all duration-200 ease-out transform hover:scale-105 active:scale-95"
@@ -90,10 +90,10 @@ const Header = () => {
             </div>
 
             {/* Mobile menu button */}
-            <div className="md:hidden">
+            <div className="lg:hidden">
               <button
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                className="text-white hover:bg-white/10 p-2 rounded-md transition-colors focus:outline-none focus:ring-2 focus:ring-african_violet"
+                className="text-white hover:bg-white/10 p-2.5 rounded-md transition-colors focus:outline-none focus:ring-2 focus:ring-african_violet"
                 aria-expanded={isMobileMenuOpen}
                 aria-label="Toggle mobile menu"
               >
@@ -109,8 +109,8 @@ const Header = () => {
 
         {/* Mobile Navigation */}
         <div
-          className={`md:hidden transition-all duration-300 ease-out overflow-hidden ${
-            isMobileMenuOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
+          className={`lg:hidden transition-all duration-300 ease-out overflow-hidden ${
+            isMobileMenuOpen ? 'max-h-[calc(100vh-4rem)] overflow-y-auto opacity-100' : 'max-h-0 opacity-0'
           }`}
         >
           <div className="px-2 pt-2 pb-3 space-y-1 bg-eminence">
@@ -118,7 +118,7 @@ const Header = () => {
               <a
                 key={link.name}
                 href={link.href}
-                className="text-white hover:bg-white/10 block px-3 py-2 rounded-md text-base font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-african_violet"
+                className="text-white hover:bg-white/10 block px-3 py-3 rounded-md text-base font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-african_violet"
                 onClick={() => setIsMobileMenuOpen(false)}
               >
                 {link.name}
@@ -127,7 +127,7 @@ const Header = () => {
             <div className="pt-4">
               <a
                 href="/courses"
-                className="bg-white text-grape hover:bg-gray-100 block px-3 py-2 rounded-md text-base font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-african_violet"
+                className="bg-white text-grape hover:bg-gray-100 block px-3 py-3 rounded-md text-base font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-african_violet"
                 onClick={() => setIsMobileMenuOpen(false)}
               >
                 Browse Courses

@@ -51,7 +51,7 @@ const Toast = ({ type, message, onClose, id }) => {
 
   return (
     <div
-      className={`${getToastStyles()} fixed top-4 right-4 z-50 p-4 rounded-lg shadow-lg max-w-sm transition-all duration-200 ease-out ${
+      className={`${getToastStyles()} z-50 p-4 rounded-lg shadow-lg w-full max-w-sm transition-all duration-200 ease-out ${
         isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-2'
       }`}
       role="alert"
@@ -69,7 +69,7 @@ const Toast = ({ type, message, onClose, id }) => {
             setIsVisible(false);
             setTimeout(onClose, 200);
           }}
-          className="flex-shrink-0 ml-2 p-1 rounded-md hover:bg-white/20 focus:outline-none focus:ring-2 focus:ring-white/50 transition-colors"
+          className="flex-shrink-0 ml-2 p-2 -m-1 rounded-md hover:bg-white/20 focus:outline-none focus:ring-2 focus:ring-white/50 transition-colors"
           aria-label="Close toast"
         >
           <XMarkIcon className="w-4 h-4" />
@@ -103,7 +103,7 @@ export const ToastProvider = ({ children }) => {
   return (
     <ToastContext.Provider value={{ showSuccess, showError, showInfo, showToast }}>
       {children}
-      <div className="fixed top-0 right-0 z-50 p-4 space-y-2">
+      <div className="fixed top-[4.5rem] lg:top-0 right-0 left-0 sm:left-auto z-[60] p-3 sm:p-4 space-y-2 pointer-events-none flex flex-col items-end [&>*]:pointer-events-auto">
         {toasts.map(toast => (
           <Toast
             key={toast.id}

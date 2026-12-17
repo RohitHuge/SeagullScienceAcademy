@@ -98,11 +98,11 @@ const AnchorNavigation = () => {
       </div>
 
       {/* Mobile Horizontal Navigation */}
-      <div className={`fixed bottom-6 left-1/2 transform -translate-x-1/2 z-40 transition-all duration-500 ${
+      <div className={`fixed bottom-28 left-1/2 transform -translate-x-1/2 z-40 transition-all duration-500 ${
         isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
       } lg:hidden`}>
-        <div className="bg-white rounded-full shadow-lg border border-gray-200 px-4 py-2">
-          <ul className="flex gap-1">
+        <div className="bg-white rounded-full shadow-lg border border-gray-200 px-3 py-1.5">
+          <ul className="flex gap-0.5">
             {anchorLinks.map(link => {
               const sectionId = link.href.replace('#', '');
               const isActive = activeSection === sectionId;
@@ -111,7 +111,7 @@ const AnchorNavigation = () => {
                   <a
                     href={link.href}
                     onClick={e => handleNavClick(e, link.href)}
-                    className={`group relative flex items-center justify-center w-10 h-10 rounded-full transition-all duration-300 ${
+                    className={`group relative flex items-center justify-center w-11 h-11 rounded-full transition-all duration-300 ${
                       isActive 
                         ? 'bg-grape text-white shadow-lg scale-110' 
                         : 'bg-gray-50 text-gray-600 hover:bg-african_violet hover:text-white hover:scale-105'
