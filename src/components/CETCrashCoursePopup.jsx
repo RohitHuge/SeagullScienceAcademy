@@ -31,7 +31,7 @@ export default function CETCrashCoursePopup() {
     ];
 
     return (
-        <div className="fixed top-[4.25rem] right-2 md:top-6 md:right-6 z-50 origin-top-right lg:top-24 lg:right-1">
+        <div className="fixed top-[4.25rem] right-2 md:top-[4.5rem] md:right-4 z-50 origin-top-right lg:top-24 lg:right-1">
             <AnimatePresence mode="wait">
                 {!isExpanded ? (
                     // Collapsed State
@@ -44,7 +44,7 @@ export default function CETCrashCoursePopup() {
                         onClick={() => setIsExpanded(true)}
                         className="cursor-pointer group"
                     >
-                        <div className="w-auto sm:w-72 bg-white/95 backdrop-blur-md rounded-full sm:rounded-2xl shadow-2xl border border-yellow-400/30 px-3 py-1.5 sm:p-5 hover:shadow-yellow-400/20 hover:shadow-2xl transition-all duration-300">
+                        <div className="w-auto sm:w-72 bg-white/95 backdrop-blur-md rounded-full sm:rounded-2xl shadow-2xl border border-yellow-400/30 px-3 py-1.5 min-h-[44px] flex items-center sm:block sm:min-h-0 sm:p-5 hover:shadow-yellow-400/20 hover:shadow-2xl transition-all duration-300">
                             {/* Glow effect */}
                             <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-yellow-400/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
 
@@ -90,11 +90,11 @@ export default function CETCrashCoursePopup() {
                         transition={{ duration: 0.3, ease: 'easeOut' }}
                         className="relative"
                     >
-                        <div className="w-80 sm:w-96 max-h-[85vh] overflow-y-auto bg-white/95 backdrop-blur-md rounded-2xl shadow-2xl border border-yellow-400/40 p-5 sm:p-6 custom-scrollbar">
+                        <div className="w-[min(20rem,calc(100vw-1rem))] sm:w-96 max-h-[calc(100vh-5.5rem)] sm:max-h-[85vh] overflow-y-auto bg-white/95 backdrop-blur-md rounded-2xl shadow-2xl border border-yellow-400/40 p-5 sm:p-6 custom-scrollbar">
                             {/* Close Button */}
                             <button
                                 onClick={() => setIsExpanded(false)}
-                                className="absolute top-3 right-3 sm:top-4 sm:right-4 w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center bg-gray-100 hover:bg-gray-200 rounded-full transition-colors z-10"
+                                className="absolute top-3 right-3 sm:top-4 sm:right-4 w-10 h-10 sm:w-8 sm:h-8 flex items-center justify-center bg-gray-100 hover:bg-gray-200 rounded-full transition-colors z-10"
                                 aria-label="Close"
                             >
                                 <CloseOutlined className="text-gray-600 text-xs sm:text-sm" />
@@ -173,7 +173,7 @@ export default function CETCrashCoursePopup() {
                                     {/* WhatsApp Button */}
                                     <button
                                         onClick={() => handleWhatsApp('9096705353')}
-                                        className="w-full bg-green-500 hover:bg-green-600 text-white font-bold py-2.5 sm:py-3 px-3 sm:px-4 rounded-xl flex items-center justify-center gap-2 transition-all duration-300 transform hover:scale-105 shadow-md text-xs sm:text-sm"
+                                        className="w-full bg-green-500 hover:bg-green-600 text-white font-bold min-h-[44px] py-2.5 sm:py-3 px-3 sm:px-4 rounded-xl flex items-center justify-center gap-2 transition-all duration-300 transform hover:scale-105 shadow-md text-xs sm:text-sm"
                                     >
                                         <WhatsAppOutlined className="text-base sm:text-lg" />
                                         <span>WhatsApp: 9096705353</span>
@@ -182,7 +182,7 @@ export default function CETCrashCoursePopup() {
                                     {/* Call Button */}
                                     <button
                                         onClick={() => handleCall('9096705353')}
-                                        className="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 sm:py-3 px-3 sm:px-4 rounded-xl flex items-center justify-center gap-2 transition-all duration-300 transform hover:scale-105 shadow-md text-xs sm:text-sm"
+                                        className="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold min-h-[44px] py-2.5 sm:py-3 px-3 sm:px-4 rounded-xl flex items-center justify-center gap-2 transition-all duration-300 transform hover:scale-105 shadow-md text-xs sm:text-sm"
                                     >
                                         <PhoneOutlined className="text-base sm:text-lg" />
                                         <span>Call: 9096705353</span>

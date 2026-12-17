@@ -39,7 +39,7 @@ const Footer = () => {
             <div className="space-y-3">
               <a
                 href="tel:+919096705353"
-                className="flex items-center space-x-3 text-white/80 hover:text-white transition-colors duration-200 group"
+                className="flex items-center space-x-3 min-h-[44px] text-white/80 hover:text-white transition-colors duration-200 group"
                 aria-label="Call +91 9096705353"
               >
                 <PhoneIcon className="w-5 h-5 text-african_violet group-hover:scale-110 transition-transform duration-200" />
@@ -47,7 +47,7 @@ const Footer = () => {
               </a>
               <a
                 href="tel:+919284635306"
-                className="flex items-center space-x-3 text-white/80 hover:text-white transition-colors duration-200 group"
+                className="flex items-center space-x-3 min-h-[44px] text-white/80 hover:text-white transition-colors duration-200 group"
                 aria-label="Call +91 9284635306"
               >
                 <PhoneIcon className="w-5 h-5 text-african_violet group-hover:scale-110 transition-transform duration-200" />
@@ -63,7 +63,7 @@ const Footer = () => {
               href="https://www.seagullacadmy.in"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center space-x-3 text-white/80 hover:text-white transition-colors duration-200 group"
+              className="flex items-center space-x-3 min-h-[44px] text-white/80 hover:text-white transition-colors duration-200 group"
               aria-label="Visit Seagull Academy website"
             >
               <GlobeAltIcon className="w-5 h-5 text-african_violet group-hover:scale-110 transition-transform duration-200" />
@@ -83,12 +83,12 @@ const Footer = () => {
             </div>
 
             {/* Quick Links */}
-            <div className="flex flex-wrap justify-center md:justify-end space-x-6">
+            <div className="flex flex-wrap justify-center md:justify-end gap-x-5 gap-y-1">
               {quickLinks.map((link) => (
                 <a
                   key={link.name}
                   href={link.href}
-                  className="text-white/60 hover:text-white transition-opacity duration-200 text-sm"
+                  className="text-white/60 hover:text-white transition-opacity duration-200 text-sm py-3"
                 >
                   {link.name}
                 </a>

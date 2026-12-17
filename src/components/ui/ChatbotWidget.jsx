@@ -73,7 +73,7 @@ const ChatbotWidget = () => {
   };
 
   return (
-    <div className="bg-white z-50 rounded-2xl shadow-lg p-6 flex flex-col h-fit lg:max-h-[785px] border border-gray-100 border-b-4 border-b-gold sm:max-h-[500px]">
+    <div className="bg-white z-50 rounded-2xl shadow-lg p-4 sm:p-6 flex flex-col h-fit max-h-[80vh] lg:max-h-[785px] border border-gray-100 border-b-4 border-b-gold sm:max-h-[500px]">
       {/* Header */}
       <div className="flex items-center gap-3 mb-4 pb-3 border-b border-gray-100">
         <div className="w-10 h-10 bg-gradient-to-br from-grape to-eminence rounded-full flex items-center justify-center">
@@ -156,12 +156,12 @@ const ChatbotWidget = () => {
           onKeyPress={handleKeyPress}
           placeholder="Type your message..."
           disabled={isLoading}
-          className="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-african_violet focus:border-transparent transition-all duration-300 hover:border-african_violet/50 disabled:opacity-50 disabled:cursor-not-allowed"
+          className="flex-1 min-w-0 px-4 py-2.5 text-base border border-gray-300 rounded-lg focus:ring-2 focus:ring-african_violet focus:border-transparent transition-all duration-300 hover:border-african_violet/50 disabled:opacity-50 disabled:cursor-not-allowed"
         />
         <button
           onClick={handleSendMessage}
           disabled={!inputMessage.trim() || isLoading}
-          className="bg-grape hover:bg-eminence focus:ring-2 focus:ring-african_violet text-white px-4 py-2 rounded-lg transition-all duration-300 transform hover:scale-105 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
+          className="bg-grape hover:bg-eminence focus:ring-2 focus:ring-african_violet text-white px-4 py-2 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg transition-all duration-300 transform hover:scale-105 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
         >
           <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
             <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
