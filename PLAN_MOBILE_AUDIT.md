@@ -13,7 +13,7 @@
 | 2 | Home (re-verify after the 2026 work) | ✅ | `ef221d4` |
 | 3 | Courses + Apply modal | ✅ | `74226f2` |
 | 4 | Mentors + Mentor modal | ✅ | `09fdeae` |
-| 5 | Achievements | ✅ | pending |
+| 5 | Achievements | ✅ | `a1bab62` |
 | 6 | About | ⬜ | – |
 | 7 | Gallery | ⬜ | – |
 | 8 | Contact (forms) | ⬜ | – |
