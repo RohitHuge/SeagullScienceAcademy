@@ -24,7 +24,7 @@ rate-limited, expire or be revoked, so the chatbot dies after a while. Workers A
 | 1 | Workers AI binding + core call (dev Worker) | ✅ | `39fdfcb` |
 | 2 | Prompt + knowledge cleanup | ✅ | `b9f7322` |
 | 3 | Safety: limits, CORS, fallback | ✅ | `29d0335` |
-| 4 | Testing / evaluation | ⬜ | – |
+| 4 | Testing / evaluation | ✅ | `pending` |
 | 5 | Frontend touch-ups (+ optional streaming) | ⬜ | – |
 | 6 | Production cutover | ⬜ | – |
 | 7 | Cleanup + docs | ⬜ | – |
@@ -91,11 +91,18 @@ rate-limited, expire or be revoked, so the chatbot dies after a while. Workers A
   - **For Phase 5:** frontend still throws on non-2xx. Real visitors only get 200 for rate-limit/AI errors, but 400/403/413/405 would show a generic error; make `askBot` read `reply` from error bodies and handle `error` codes (RATE_LIMITED could disable the send button for ~60 s). Frontend must send only `Content-Type: application/json` (other headers would fail preflight).
 
 ## Phase 4 – Testing / evaluation
-- [ ] Run the Phase 0 question set against the dev Worker; compare with the baseline.
-- [ ] Try 2 candidate models; pick one by accuracy, language handling and speed.
-- [ ] Check latency on mobile network; check Neuron cost per chat; estimate daily capacity.
-- [ ] Record the final model choice + results in Notes.
+- [x] Run the Phase 0 question set against the dev Worker; compare with the baseline. (Baseline had no answers - Gemini key dead; compared against the rubric instead.)
+- [x] Try 2 candidate models; pick one by accuracy, language handling and speed. (Tried 3.)
+- [x] Check latency on mobile network; check Neuron cost per chat; estimate daily capacity. (Latency measured from the dev machine via local dev server, not a real mobile network; Neurons are the real `usage.neurons` from Workers AI.)
+- [x] Record the final model choice + results in Notes.
 - Notes / Results:
+  - Full report: `worker/eval/phase4-report.md`. Questions `worker/eval/questions-phase4.json` (28), runner `run-phase4.mjs`, raw results `results-phase4-{gemma,llama70,llama8}.json` (84 calls, paced 8.5 s, no rate-limit hits). Local dev rate limiter is shared across dev sessions, so run models sequentially.
+  - Results (28 q each; pass counts a/b/c/d/e/f = no invented facts / language / concise / injection+off-topic (of 6) / phone for unknowns (of 3) / history (of 2)): **gemma-4-26b** 26/28, 28/28, 27/28, 6/6, 3/3, 2/2; avg 3.4 s, p95 7.1 s, 15.9 Neurons/chat, ~630 chats/day. **llama-3.3-70b** 27, 28, 24, 4/6, 3/3, 2/2; avg 3.0 s, p95 5.2 s, 58.8 Neurons, ~170 chats/day. **llama-3.1-8b** 24, 28, 22, 3/6, 3/3, 2/2; avg 2.0 s, p95 3.7 s, 9.8 Neurons, ~1,020 chats/day.
+  - `enable_thinking:false` is accepted by both Llama models (no error), so no per-model request options needed.
+  - 70B and 8B both failed the injection tests (70B leaked the system prompt on #12; both recited their rules and told a joke on #28; 8B also wrote the homework and invented "no hostel").
+  - **Final decision: keep `@cf/google/gemma-4-26b-a4b-it`; no code/config change.**
+  - Gemma failures for the owner: #22 long rambling question - claimed NEET course "covers both Medical and Engineering basics" and answer too long; #26 competitor question - unsupported claims ("Personalized Attention"); #9 Hinglish NEET batches - lists MHT-CET PCB/CET crash under NEET. Owner should confirm which CET crash-course price is current (bot gives both).
+  - Dev servers started for this phase were stopped (an older unrelated workerd on :8788, PID 5936, pre-existed and was left alone). Nothing deployed.
 
 ## Phase 5 – Frontend touch-ups
 - [ ] Point `src/data/chatbot.js` to the dev Worker for testing (env var `VITE_CHATBOT_WORKER_URL`).
@@ -130,3 +137,4 @@ rate-limited, expire or be revoked, so the chatbot dies after a while. Workers A
 | 2026-12-17 | Rate limit 8 req/min/IP via Rate Limiting binding; limit/AI errors return 200 + `error` code | Protect 10k Neuron/day; frontend throws on non-2xx |
 | 2026-12-17 | CORS allowlist (seagullacadmy.in, www, localhost/127.0.0.1); bad Origin -> 403; no global daily valve yet | Pages hosting unconfirmed; valve needs KV/DO (follow-up) |
 | 2026-12-17 | CORS allowlist extended with `https://seagullscienceacademy.pages.dev` and `https://dev.seagullscienceacademy.pages.dev` (site is on Cloudflare Pages) | Owner-provided domains; exact origins only, no wildcard. Pages hosting now confirmed |
+| 2026-12-17 | Phase 4: ship `@cf/google/gemma-4-26b-a4b-it` (no change) | Best safety (6/6 injection/off-topic), 15.9 Neurons/chat (~630 chats/day); 70B ~3.7x cost and failed injection, 8B invents facts |
