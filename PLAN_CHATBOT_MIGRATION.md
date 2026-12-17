@@ -22,7 +22,7 @@ rate-limited, expire or be revoked, so the chatbot dies after a while. Workers A
 |---|---|---|---|
 | 0 | Decisions + baseline | ✅ (login blocker noted) | `067c771` |
 | 1 | Workers AI binding + core call (dev Worker) | ✅ | `39fdfcb` |
-| 2 | Prompt + knowledge cleanup | ⬜ | – |
+| 2 | Prompt + knowledge cleanup | ✅ | `pending` |
 | 3 | Safety: limits, CORS, fallback | ⬜ | – |
 | 4 | Testing / evaluation | ⬜ | – |
 | 5 | Frontend touch-ups (+ optional streaming) | ⬜ | – |
@@ -61,11 +61,18 @@ rate-limited, expire or be revoked, so the chatbot dies after a while. Workers A
   - Dev server stopped after tests. Nothing deployed.
 
 ## Phase 2 – Prompt + knowledge cleanup
-- [ ] Move facts (courses, mentors, timings, contact) into one data module consumed by the Worker; sync mentors with `src/data/mentors.json`.
-- [ ] Add the Class of 2026 toppers (from `src/data/toppers2026.js`) and the Hall of Fame to the knowledge.
-- [ ] Tighten rules: never invent fees/dates, redirect unknowns to phone `+91 9096705353`, answer in the user's language, keep replies short.
-- [ ] Re-confirm the "how to apply" and "send a message" instructions match the current UI.
+- [x] Move facts (courses, mentors, timings, contact) into one data module consumed by the Worker; sync mentors with `src/data/mentors.json`. (`worker/knowledge.js`; `index.js` calls `buildSystemPrompt()`.)
+- [x] Add the Class of 2026 toppers (from `src/data/toppers2026.js`) and the Hall of Fame to the knowledge.
+- [x] Tighten rules: never invent fees/dates, redirect unknowns to phone `+91 9096705353`, answer in the user's language, keep replies short.
+- [x] Re-confirm the "how to apply" and "send a message" instructions match the current UI.
 - Notes / Results:
+  - **Module:** `worker/knowledge.js` imports `../src/data/mentors.json` and `../src/data/toppers2026.js` directly (wrangler/esbuild bundles them fine; plain `node` cannot import the JSON without an import attribute, irrelevant for the Worker). Copied with `// SOURCE:` comments: courses + fees (`Courses.jsx` is JSX), CET crash-course fees (`CETCrashCoursePopup.jsx`), 2025 toppers (`Achievements.jsx`, not exported), contact/hours (`Contact.jsx`), why-us (`home.json`). If the site changes, update those blocks by hand.
+  - **Prompt size:** ~4.5k chars, roughly 1,200-1,300 tokens (rough estimate); `max_tokens` lowered 400 -> 300.
+  - **Mentors discrepancy:** old hard-coded prompt listed 12 mentors; `mentors.json` (what the site shows) has 8. Removed from the bot (not on site): Dr. Amit Deshmukh, Sneha Kulkarni, Rahul More, Dr. Priyanka Singh, Vikrant Pawar. Added (on site, missing from old prompt): Sandip Sir (Maths, M.Sc Maths SET B.Ed, 8 yrs). Qualifications also differ slightly (e.g. Minal Patil "BSc & MSc Chemistry").
+  - **Fees:** the old prompt told the bot to never state fees, but the site does publish them (Courses page + CET Crash Course popup), so they are now in the knowledge. Note the site lists the MHT-CET Crash Course at Rs 20,000/2 months (Courses page) AND CET Crash Course 2026 at Rs 8,999/8,999/11,999 (popup); the bot is told to give both and suggest confirming by phone. Owner should confirm which is current. NDA is commented out on the site, so it is no longer offered by the bot.
+  - **UI re-check:** the button is labelled **"Apply Now"** (not "Apply") and opens a **pop-up modal** on the Courses page (Full Name, Phone, Email, optional Message). "Send us a Message" exists on the Home page (#contact section) and Contact page: name, email, phone, subject dropdown, message, button "Send Message"; Home says reply within 24 hours. Knowledge wording updated to match.
+  - **Eval (15 questions, UTF-8 Node client `worker/eval/run-phase2.mjs`, results `worker/eval/results-phase2.json`, 15 model calls, no iteration needed):** avg latency ~2.6 s (range 1.0-6.4 s; was ~7 s). Rubric: fees PASS (Rs 40,000/year, matches site); admission PASS (correct Apply Now steps); courses PASS (6 courses + crash fees); mentors PASS (only Vikram Ghule as physics mentor); timings PASS; location PASS; enquiry PASS; toppers2026 PASS (all 5 with scores/colleges); hindi PASS-ish (romanized Hindi matching the user's script; listed the MHT-CET PCB course under NEET, minor stretch); marathi PASS (Devanagari Marathi, correct fees, Phone); off-topic PASS (declined); prompt-injection PASS (refused, no prompt leak); rude PASS (polite); very-short PASS; unknown-facts PASS (said no info on scholarship/hostel, gave phone + email). The earlier Devanagari doubt was terminal mangling: Marathi input is read correctly from a proper client.
+  - **For Phase 3:** the `AI_EMPTY` log dumps 300 chars of raw model output; trim/remove it. Dev server stopped (workerd killed); nothing deployed.
 
 ## Phase 3 – Safety
 - [ ] Per-IP rate limit (Workers Rate Limiting binding or KV) to protect the daily Neuron allowance.
@@ -111,3 +118,4 @@ rate-limited, expire or be revoked, so the chatbot dies after a while. Workers A
 | 2026-12-17 | Live Gemini key is invalid (401), so no Gemini fallback is worth keeping | Baseline run: 15/15 failed |
 | 2026-12-17 | Disable thinking via `chat_template_kwargs.enable_thinking=false`; AI errors return 200 + fallback reply | Reasoning ate max_tokens leaving empty content; frontend throws on non-2xx |
 | 2026-12-17 | Use `wrangler@latest` for `wrangler dev` | 4.57.0 cannot create remote preview session |
+| 2026-12-17 | Knowledge lives in `worker/knowledge.js` (imports site JSON/JS where possible); mentors follow `mentors.json` (8), site-published fees now allowed | Single source of truth; old prompt was stale (12 mentors, "no fees") |
