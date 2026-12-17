@@ -10,7 +10,7 @@
 |---|---|---|---|
 | 0 | Test setup + audit checklist | ✅ | `e29fde9` |
 | 1 | Shared components (Header, Footer, floating UI, modals) | ✅ | `e29fde9` |
-| 2 | Home (re-verify after the 2026 work) | ✅ | `pending` |
+| 2 | Home (re-verify after the 2026 work) | ✅ | `ef221d4` |
 | 3 | Courses + Apply modal | ⬜ | – |
 | 4 | Mentors + Mentor modal | ⬜ | – |
 | 5 | Achievements | ⬜ | – |
