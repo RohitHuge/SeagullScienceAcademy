@@ -21,7 +21,7 @@ rate-limited, expire or be revoked, so the chatbot dies after a while. Workers A
 | Phase | Scope | Status | Commit |
 |---|---|---|---|
 | 0 | Decisions + baseline | ✅ (login blocker noted) | `067c771` |
-| 1 | Workers AI binding + core call (dev Worker) | ✅ | pending |
+| 1 | Workers AI binding + core call (dev Worker) | ✅ | `39fdfcb` |
 | 2 | Prompt + knowledge cleanup | ⬜ | – |
 | 3 | Safety: limits, CORS, fallback | ⬜ | – |
 | 4 | Testing / evaluation | ⬜ | – |
