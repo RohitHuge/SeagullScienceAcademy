@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import { Helmet, HelmetProvider } from 'react-helmet-async';
+import HallOfFame2026 from '../components/HallOfFame2026';
 
 // Individual Student Achievements Data
 const STUDENT_ACHIEVEMENTS = [
@@ -622,6 +623,7 @@ export default function Achievements() {
       </Helmet>
     <div className="font-display bg-white text-jet min-h-screen">
       <Header />
+      <HallOfFame2026 />
       <AchievementsSection />
       <StudentAchievementsCarousel />
       <TestimonialsSection />

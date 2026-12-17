@@ -27,6 +27,8 @@ import { Helmet, HelmetProvider } from 'react-helmet-async';
 import { COURSES } from './Courses';
 import { ApplyModal } from './Courses';
 import { motion, AnimatePresence } from "framer-motion";
+import HallOfFame2026 from '../components/HallOfFame2026';
+import { TOPPERS_2026, cldPortrait } from '../data/toppers2026';
 
 
 // Add smooth scroll CSS globally
@@ -374,7 +376,7 @@ const Home = () => {
       {/* Main Content */}
       <main id="main-content">
         {/* Hero Section - Full Height with Background Design */}
-        <section id="home" className="relative min-h-[100vh] flex items-center justify-center bg-gradient-to-br from-grape via-eminence to-purple-900 text-white overflow-hidden">
+        <section id="home" className="relative min-h-[calc(100svh-4rem)] lg:min-h-[100vh] flex items-center justify-center bg-gradient-to-br from-grape via-eminence to-purple-900 text-white overflow-hidden">
           {/* Background Design Elements */}
           {/* Large decorative bubbles */}
           <div className="absolute top-20 left-10 w-32 h-32 bg-white/10 rounded-full blur-xl animate-pulse"></div>
@@ -387,22 +389,30 @@ const Home = () => {
           
           {/* Content */}
           <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center min-h-[80vh] relative">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-12 items-center pt-12 pb-6 sm:pt-6 lg:py-0 lg:min-h-[80vh] relative">
               {/* Left Side - Content */}
-              <div className="space-y-6 lg:space-y-8 order-2 lg:order-1 relative z-30 flex flex-col items-center text-center">
-                <div className="flex justify-center items-center w-full">
-                <img src="/logo.png" alt="Seagull Science Academy Logo" className="h-48 w-48 mb-3 drop-shadow-lg mx-auto lg:mx-0" />
+              <div className="space-y-3 sm:space-y-5 lg:space-y-8 order-1 relative z-30 flex flex-col items-center text-center">
+                <a
+                  href="#hall-of-fame"
+                  className="inline-flex items-center gap-2 pl-2 pr-4 py-1.5 rounded-full bg-gold text-eminence text-xs sm:text-sm font-bold shadow-lg hover:bg-amber-300 focus:outline-none focus-visible:ring-4 focus-visible:ring-white transition-colors"
+                >
+                  <span className="px-2 py-0.5 rounded-full bg-eminence text-white text-[10px] sm:text-xs tracking-wide">NEW</span>
+                  <TrophyIcon className="w-4 h-4" aria-hidden="true" />
+                  Class of 2026 toppers are here
+                </a>
+                <div className="hidden sm:flex justify-center items-center w-full">
+                <img src="/logo.png" alt="Seagull Science Academy Logo" className="h-16 w-16 sm:h-28 sm:w-28 lg:h-48 lg:w-48 lg:mb-3 drop-shadow-lg mx-auto lg:mx-0" />
                 </div>
-                <h1 className="font-display  font-bold text-4xl sm:text-5xl lg:text-7xl leading-tight animate-fade-in-up">
+                <h1 className="font-display font-bold text-3xl sm:text-5xl lg:text-7xl leading-tight animate-fade-in-up">
                 <BlurText
                   text="Seagull Science Academy"
                   delay={150}
                   animateBy="words"
                   direction="top"
-                  className="text-4xl sm:text-5xl lg:text-7xl leading-tight text-center justify-center"
+                  className="text-3xl sm:text-5xl lg:text-7xl leading-tight text-center justify-center"
                 />
                 </h1>
-                <p className="text-lg sm:text-xl lg:text-2xl text-white/90 leading-relaxed text-center animate-fade-in-up">
+                <p className="text-sm sm:text-xl lg:text-2xl text-white/90 leading-relaxed text-center animate-fade-in-up min-h-[3.5rem] sm:min-h-0">
                 <TextType 
                   text={homeData.hero.subtitle.split('**')}
                   as="span"
@@ -410,10 +420,11 @@ const Home = () => {
                   pauseDuration={1500}
                   showCursor={false}
                   cursorCharacter="•"
-                  className="text-lg sm:text-xl lg:text-2xl text-white/90 leading-relaxed text-center"
+                  className="text-sm sm:text-xl lg:text-2xl text-white/90 leading-relaxed text-center"
                   variableSpeed={{min : 60 , max : 120}}
                 />
                 </p>
+                <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
                 <button
                   onClick={handleCTAClick}
                   disabled={isLoading}
@@ -432,17 +443,25 @@ const Home = () => {
                     </div>
                   )}
                 </button>
+                <a
+                  href="#hall-of-fame"
+                  className="inline-flex items-center justify-center gap-2 px-6 sm:px-8 py-3 sm:py-4 rounded-lg text-base sm:text-lg font-semibold border-2 border-white/70 text-white hover:bg-white/10 focus:outline-none focus-visible:ring-4 focus-visible:ring-white/60 transition-colors w-full sm:w-auto"
+                >
+                  <TrophyIcon className="w-5 h-5" aria-hidden="true" />
+                  2026 Toppers
+                </a>
+                </div>
               </div>
 
               {/* Right Side - Modern Carousel with Student Achievements */}
-              <div className="order-1 lg:order-2 flex justify-center items-center w-full">
+              <div className="order-2 flex justify-center items-center w-full">
                 <HeroAchievementsCarousel />
               </div>
             </div>
           </div>
           
           {/* Scroll indicator */}
-          <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+          <div className="hidden lg:block absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
             <div className="w-6 h-10 border-2 border-white/50 rounded-full flex justify-center">
               <div className="w-1 h-3 bg-white/70 rounded-full mt-2 animate-pulse"></div>
             </div>
@@ -450,7 +469,7 @@ const Home = () => {
         </section>
 
         {/* Our Courses Section */}
-        <section id="courses" className="py-20 bg-african_violet/10 relative overflow-hidden">
+        <section id="courses" className="py-12 sm:py-20 bg-african_violet/10 relative overflow-hidden">
           {/* Background Design Elements */}
           {/* Decorative bubbles */}
           <div className="absolute top-10 left-8 w-24 h-24 bg-african_violet/20 rounded-full blur-lg animate-pulse"></div>
@@ -461,20 +480,20 @@ const Home = () => {
           
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             {/* Enhanced Title */}
-            <div className="text-center mb-20">
-              <h2 className="font-display font-black text-5xl lg:text-6xl text-eminence mb-6">
+            <div className="text-center mb-8 sm:mb-20">
+              <h2 className="font-display font-black text-3xl sm:text-5xl lg:text-6xl text-eminence mb-3 sm:mb-6">
                 {homeData.sections[0].title}
               </h2>
-              <p className="text-xl text-jet/70 max-w-2xl mx-auto leading-relaxed">
+              <p className="text-base sm:text-xl text-jet/70 max-w-2xl mx-auto leading-relaxed">
                 Comprehensive preparation programs designed to help you excel in your academic journey
               </p>
             </div>
             
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
               {courses.map((course, index) => (
                 <div
                   key={course.title}
-                  className={`group relative bg-gradient-to-br from-white to-african_violet/5 text-jet rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-700 ease-out p-6 border border-african_violet/10 hover:border-african_violet/30 cursor-pointer transform hover:-translate-y-3 hover:scale-105 overflow-hidden border-l-4 border-l-grape ${
+                  className={`group relative bg-gradient-to-br from-white to-african_violet/5 text-jet rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-700 ease-out p-3 sm:p-6 border border-african_violet/10 hover:border-african_violet/30 cursor-pointer transform hover:-translate-y-3 hover:scale-105 overflow-hidden border-l-4 border-l-grape ${
                     coursesInView 
                       ? 'opacity-100 translate-y-0' 
                       : 'opacity-0 translate-y-8'
@@ -496,30 +515,30 @@ const Home = () => {
                   <div className="absolute inset-0 bg-gradient-to-br from-african_violet/5 to-transparent rounded-2xl opacity-0 group-hover:opacity-100 transition-all duration-700 ease-out"></div>
                   
                   {/* Icon container with enhanced design */}
-                  <div className="relative z-10 text-center space-y-5">
+                  <div className="relative z-10 text-center space-y-2 sm:space-y-5">
                     <div className="relative mx-auto">
                       {/* Outer glow ring */}
-                      <div className="absolute inset-0 w-20 h-20 bg-gradient-to-r from-grape to-african_violet rounded-full blur-lg opacity-0 group-hover:opacity-60 transition-all duration-700 ease-out scale-0 group-hover:scale-100"></div>
+                      <div className="absolute inset-0 w-12 h-12 sm:w-20 sm:h-20 bg-gradient-to-r from-grape to-african_violet rounded-full blur-lg opacity-0 group-hover:opacity-60 transition-all duration-700 ease-out scale-0 group-hover:scale-100"></div>
                       
                       {/* Icon background */}
-                      <div className="relative w-20 h-20 bg-gradient-to-br from-african_violet/20 to-grape/20 rounded-full flex items-center justify-center mx-auto group-hover:scale-110 transition-all duration-700 ease-out border-2 border-african_violet/30 group-hover:border-african_violet/60 transform rotate-0 group-hover:rotate-3">
-                        <course.icon className="w-10 h-10 text-african_violet group-hover:text-grape transition-all duration-700 ease-out transform group-hover:scale-110" />
+                      <div className="relative w-12 h-12 sm:w-20 sm:h-20 bg-gradient-to-br from-african_violet/20 to-grape/20 rounded-full flex items-center justify-center mx-auto group-hover:scale-110 transition-all duration-700 ease-out border-2 border-african_violet/30 group-hover:border-african_violet/60 transform rotate-0 group-hover:rotate-3">
+                        <course.icon className="w-6 h-6 sm:w-10 sm:h-10 text-african_violet group-hover:text-grape transition-all duration-700 ease-out transform group-hover:scale-110" />
                       </div>
                     </div>
                     
                     {/* Course title with enhanced typography */}
-                    <h3 className="font-display font-bold text-xl text-jet group-hover:text-eminence transition-all duration-500 ease-out transform group-hover:translate-y-[-2px]">
+                    <h3 className="font-display font-bold text-sm sm:text-xl leading-snug text-jet group-hover:text-eminence transition-all duration-500 ease-out transform group-hover:translate-y-[-2px]">
                       {course.title}
                     </h3>
                     
                     {/* Description */}
-                    <p className="text-jet/70 text-base leading-relaxed group-hover:text-jet/90 transition-all duration-500 ease-out">
+                    <p className="hidden sm:block text-jet/70 text-base leading-relaxed group-hover:text-jet/90 transition-all duration-500 ease-out">
                       {course.description}
                     </p>
                     
                     {/* Interactive CTA button */}
-                    <div className="pt-3">
-                      <span className="inline-flex items-center space-x-2 text-african_violet font-semibold text-base group-hover:text-grape transition-all duration-500 ease-out transform group-hover:translate-x-1">
+                    <div className="pt-0 sm:pt-3">
+                      <span className="inline-flex items-center space-x-1 sm:space-x-2 text-african_violet font-semibold text-xs sm:text-base group-hover:text-grape transition-all duration-500 ease-out transform group-hover:translate-x-1">
                         <span>Apply Now</span>
                         <ArrowRightIcon className="w-4 h-4 group-hover:translate-x-2 transition-all duration-500 ease-out" />
                       </span>
@@ -536,10 +555,10 @@ const Home = () => {
             </div>
             
             {/* Bottom CTA */}
-            <div className="text-center mt-16">
+            <div className="text-center mt-8 sm:mt-16">
               <button
                 onClick={handleCTAClick}
-                className="group bg-gradient-to-r from-grape to-eminence hover:from-eminence hover:to-grape text-white px-10 py-4 rounded-xl text-lg font-semibold transition-all duration-300 ease-out transform hover:scale-105 active:scale-95 shadow-lg hover:shadow-xl focus:outline-none focus:ring-4 focus:ring-african_violet/50"
+                className="group bg-gradient-to-r from-grape to-eminence hover:from-eminence hover:to-grape text-white px-8 sm:px-10 py-3 sm:py-4 rounded-xl text-base sm:text-lg font-semibold transition-all duration-300 ease-out transform hover:scale-105 active:scale-95 shadow-lg hover:shadow-xl focus:outline-none focus:ring-4 focus:ring-african_violet/50"
               >
                 <span className="flex items-center space-x-2">
                   <span>Explore All Courses</span>
@@ -551,7 +570,7 @@ const Home = () => {
         </section>
 
         {/* Why Seagull Academy Section */}
-        <section id="why-seagull" className="py-20 bg-african_violet/10 relative overflow-hidden">
+        <section id="why-seagull" className="py-12 sm:py-20 bg-african_violet/10 relative overflow-hidden">
           {/* Background Design Elements - Same pattern as courses section */}
           <div className="absolute top-10 left-8 w-24 h-24 bg-african_violet/20 rounded-full blur-lg animate-pulse"></div>
           <div className="absolute top-32 right-12 w-16 h-16 bg-grape/15 rounded-full blur-md animate-pulse" style={{ animationDelay: '1s' }}></div>
@@ -561,20 +580,20 @@ const Home = () => {
           
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             {/* Enhanced Title */}
-            <div className="text-center mb-20">
-              <h2 className="font-display font-black text-5xl lg:text-6xl text-eminence mb-6">
+            <div className="text-center mb-8 sm:mb-20">
+              <h2 className="font-display font-black text-3xl sm:text-5xl lg:text-6xl text-eminence mb-3 sm:mb-6">
                 {homeData.sections[1].title}
               </h2>
-              <p className="text-xl text-jet/70 max-w-2xl mx-auto leading-relaxed">
+              <p className="text-base sm:text-xl text-jet/70 max-w-2xl mx-auto leading-relaxed">
                 Discover what makes us the preferred choice for academic excellence
               </p>
             </div>
             
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-8">
               {features.map((feature, index) => (
                 <div
                   key={index}
-                  className={`group relative bg-gradient-to-br from-white/90 to-african_violet/5 text-jet rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-700 ease-out p-8 border border-african_violet/20 hover:border-african_violet/40 cursor-pointer transform hover:-translate-y-2 hover:scale-105 overflow-hidden border-l-4 border-l-grape ${
+                  className={`group relative bg-gradient-to-br from-white/90 to-african_violet/5 text-jet rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-700 ease-out p-3 sm:p-8 border border-african_violet/20 hover:border-african_violet/40 cursor-pointer transform hover:-translate-y-2 hover:scale-105 overflow-hidden border-l-4 border-l-grape ${
                     whySeagullInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
                   }`}
                   style={{ 
@@ -589,19 +608,19 @@ const Home = () => {
                   <div className="absolute inset-0 bg-gradient-to-br from-african_violet/5 to-transparent rounded-2xl opacity-0 group-hover:opacity-100 transition-all duration-700 ease-out"></div>
                   
                   {/* Icon container with enhanced design */}
-                  <div className="relative z-10 text-center space-y-6">
+                  <div className="relative z-10 text-center space-y-2 sm:space-y-6">
                     <div className="relative mx-auto">
                       {/* Outer glow ring */}
-                      <div className="absolute inset-0 w-20 h-20 bg-gradient-to-r from-grape to-african_violet rounded-full blur-lg opacity-0 group-hover:opacity-60 transition-all duration-700 ease-out scale-0 group-hover:scale-100"></div>
+                      <div className="absolute inset-0 w-12 h-12 sm:w-20 sm:h-20 bg-gradient-to-r from-grape to-african_violet rounded-full blur-lg opacity-0 group-hover:opacity-60 transition-all duration-700 ease-out scale-0 group-hover:scale-100"></div>
                       
                       {/* Icon background */}
-                      <div className="relative w-20 h-20 bg-gradient-to-br from-african_violet/20 to-grape/20 rounded-full flex items-center justify-center mx-auto group-hover:scale-110 transition-all duration-700 ease-out border-2 border-african_violet/30 group-hover:border-african_violet/60 transform rotate-0 group-hover:rotate-3">
-                        <feature.icon className="w-10 h-10 text-african_violet group-hover:text-grape transition-all duration-700 ease-out transform group-hover:scale-110" />
+                      <div className="relative w-12 h-12 sm:w-20 sm:h-20 bg-gradient-to-br from-african_violet/20 to-grape/20 rounded-full flex items-center justify-center mx-auto group-hover:scale-110 transition-all duration-700 ease-out border-2 border-african_violet/30 group-hover:border-african_violet/60 transform rotate-0 group-hover:rotate-3">
+                        <feature.icon className="w-6 h-6 sm:w-10 sm:h-10 text-african_violet group-hover:text-grape transition-all duration-700 ease-out transform group-hover:scale-110" />
                       </div>
                     </div>
                     
                     {/* Feature text with enhanced typography */}
-                    <h3 className="font-display font-semibold text-lg text-jet group-hover:text-eminence transition-all duration-500 ease-out transform group-hover:translate-y-[-2px]">
+                    <h3 className="font-display font-semibold text-xs sm:text-lg leading-snug text-jet group-hover:text-eminence transition-all duration-500 ease-out transform group-hover:translate-y-[-2px]">
                       {feature.text}
                     </h3>
                   </div>
@@ -618,7 +637,7 @@ const Home = () => {
         </section>
 
         {/* Mentors Section */}
-        <section id="mentors" className="py-20 bg-african_violet/10 relative overflow-hidden">
+        <section id="mentors" className="py-12 sm:py-20 bg-african_violet/10 relative overflow-hidden">
           {/* Background Design Elements - Same pattern as courses section */}
           <div className="absolute top-10 left-8 w-24 h-24 bg-african_violet/20 rounded-full blur-lg animate-pulse"></div>
           <div className="absolute top-32 right-12 w-16 h-16 bg-grape/15 rounded-full blur-md animate-pulse" style={{ animationDelay: '1s' }}></div>
@@ -628,17 +647,30 @@ const Home = () => {
           
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             {/* Enhanced Title */}
-            <div className="text-center mb-20">
-              <h2 className="font-display font-black text-5xl lg:text-6xl text-eminence mb-6">
+            <div className="text-center mb-8 sm:mb-20">
+              <h2 className="font-display font-black text-3xl sm:text-5xl lg:text-6xl text-eminence mb-3 sm:mb-6">
                 {homeData.sections[2].title}
               </h2>
-              <p className="text-xl text-jet/70 max-w-2xl mx-auto leading-relaxed">
+              <p className="text-base sm:text-xl text-jet/70 max-w-2xl mx-auto leading-relaxed">
                 Learn from experienced educators who are passionate about your success
               </p>
             </div>
             
+            {/* Mobile: swipe row */}
+            <div className="md:hidden -mx-4 px-4 flex gap-3 overflow-x-auto snap-x snap-mandatory scroll-pl-4 pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" aria-label="Mentors, swipe to browse">
+              {mentors.map((m) => (
+                <div key={m.name} className="snap-start flex-none w-[42%] min-w-[150px] bg-white rounded-2xl shadow-md border border-african_violet/20 p-3 flex flex-col items-center text-center">
+                  <img src={m.photo} alt={m.name} loading="lazy" className="w-24 h-24 rounded-xl object-cover border-2 border-african_violet/30 bg-african_violet/10" />
+                  <h3 className="mt-2 font-display font-bold text-sm text-jet leading-tight">{m.name}</h3>
+                  <p className="text-african_violet font-semibold text-xs mt-0.5">{m.subject}</p>
+                  <p className="text-jet/60 text-[11px] mt-0.5">{m.experience}</p>
+                </div>
+              ))}
+            </div>
+            <p className="md:hidden text-center text-xs text-jet/50 mt-1">Swipe to meet all mentors →</p>
+
             {/* Carousel Container */}
-            <div className="relative my-8">
+            <div className="relative my-8 hidden md:block">
               {/* Navigation arrows */}
               <button
                 onClick={prevMentorSlide}
@@ -758,8 +790,11 @@ const Home = () => {
           </div>
         </section>
 
+        {/* Class of 2026 Hall of Fame */}
+        <HallOfFame2026 />
+
         {/* Achievements & Toppers Section */}
-        <section id="achievements" className="py-20 bg-african_violet/10 relative overflow-hidden">
+        <section id="achievements" className="py-12 sm:py-20 bg-african_violet/10 relative overflow-hidden">
           {/* Background Design Elements - Same pattern as other sections */}
           <div className="absolute top-10 left-8 w-24 h-24 bg-african_violet/20 rounded-full blur-lg animate-pulse"></div>
           <div className="absolute top-32 right-12 w-16 h-16 bg-grape/15 rounded-full blur-md animate-pulse" style={{ animationDelay: '1s' }}></div>
@@ -769,17 +804,30 @@ const Home = () => {
           
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             {/* Enhanced Title */}
-            <div className="text-center mb-20">
-              <h2 className="font-display font-black text-5xl lg:text-6xl text-eminence mb-6">
-                {homeData.sections[3].title}
+            <div className="text-center mb-8 sm:mb-20">
+              <h2 className="font-display font-black text-3xl sm:text-5xl lg:text-6xl text-eminence mb-3 sm:mb-6">
+                Toppers of 2025
               </h2>
-              <p className="text-xl text-jet/70 max-w-2xl mx-auto leading-relaxed">
+              <p className="text-base sm:text-xl text-jet/70 max-w-2xl mx-auto leading-relaxed">
                 Celebrating the success of our outstanding students
               </p>
             </div>
             
+            {/* Mobile: swipe row */}
+            <div className="md:hidden -mx-4 px-4 flex gap-3 overflow-x-auto snap-x snap-mandatory scroll-pl-4 pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" aria-label="2025 toppers, swipe to browse">
+              {achievements.map((a) => (
+                <div key={a.id} className="snap-start flex-none w-[42%] min-w-[150px] bg-white rounded-2xl shadow-md border-b-4 border-gold p-3 flex flex-col items-center text-center">
+                  <img src={a.image} alt={a.name} loading="lazy" className="w-20 h-20 rounded-full object-cover border-4 border-grape/70 bg-african_violet/10" />
+                  <h3 className="mt-2 font-display font-bold text-sm text-grape leading-tight">{a.name}</h3>
+                  <p className="text-jet/60 text-[11px] mt-0.5 leading-tight">{a.exam}</p>
+                  <span className="mt-1.5 px-3 py-0.5 rounded-full bg-gold text-grape text-sm font-bold">{a.score}</span>
+                </div>
+              ))}
+            </div>
+            <p className="md:hidden text-center text-xs text-jet/50 mt-1">Swipe to see more toppers →</p>
+
             {/* Achievements Carousel */}
-            <div className="relative">
+            <div className="relative hidden md:block">
               {/* Navigation arrows */}
               <button
                 onClick={() => setCurrentAchievementSlide((prev) => (prev - 1 + Math.ceil(achievements.length / 4)) % Math.ceil(achievements.length / 4))}
@@ -893,7 +941,7 @@ const Home = () => {
         </section>
 
         {/* Contact Section */}
-        <section id="contact" className="py-20 bg-african_violet/10 relative overflow-hidden">
+        <section id="contact" className="py-12 sm:py-20 bg-african_violet/10 relative overflow-hidden">
           {/* Background Design Elements - Same pattern as other sections */}
           <div className="absolute top-10 left-8 w-24 h-24 bg-african_violet/20 rounded-full blur-lg animate-pulse"></div>
           <div className="absolute top-32 right-12 w-16 h-16 bg-grape/15 rounded-full blur-md animate-pulse" style={{ animationDelay: '1s' }}></div>
@@ -903,11 +951,11 @@ const Home = () => {
           
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             {/* Enhanced Title */}
-            <div className="text-center mb-20">
-              <h2 className="font-display font-black text-5xl lg:text-6xl text-eminence mb-6">
+            <div className="text-center mb-8 sm:mb-20">
+              <h2 className="font-display font-black text-3xl sm:text-5xl lg:text-6xl text-eminence mb-3 sm:mb-6">
                 Contact Us
               </h2>
-              <p className="text-xl text-jet/70 max-w-2xl mx-auto leading-relaxed">
+              <p className="text-base sm:text-xl text-jet/70 max-w-2xl mx-auto leading-relaxed">
                 Get in touch with us for admissions and inquiries
               </p>
             </div>
@@ -1096,12 +1144,12 @@ const Home = () => {
             </h2>
             <div className="flex flex-col sm:flex-row justify-center items-center space-y-4 sm:space-y-0 sm:space-x-6">
               <p className="text-xl text-white/90">Ready to start your journey?</p>
-              <div className="flex space-x-4">
+              <div className="flex flex-wrap justify-center gap-3">
                 {homeData.sections[4].phones.map((phone, index) => (
                   <a
                     key={phone}
                     href={`tel:${phone}`}
-                    className="flex items-center space-x-2 bg-white text-eminence hover:bg-gray-100 px-6 py-3 rounded-lg font-medium transition-all duration-200 ease-out transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-african_violet"
+                    className="flex items-center space-x-2 bg-white text-eminence hover:bg-gray-100 px-4 sm:px-6 py-2.5 sm:py-3 rounded-lg font-medium text-sm sm:text-base transition-all duration-200 ease-out transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-african_violet"
                     aria-label={`Call ${phone}`}
                   >
                     <PhoneIcon className="w-5 h-5" />
@@ -1129,51 +1177,65 @@ const Home = () => {
 
 // --- Achievements Carousel for Hero ---
 function HeroAchievementsCarousel() {
-  const students = STUDENT_ACHIEVEMENTS;
+  // 2026 toppers with portraits first, then the 2025 batch
+  const students = [
+    ...TOPPERS_2026.filter((t) => t.portrait).map((t) => ({
+      id: `2026-${t.id}`,
+      tag: 'Class of 2026',
+      name: t.name,
+      exam: `${t.course} · ${t.college}`,
+      score: t.score,
+      image: cldPortrait(t.portrait, 700),
+    })),
+    ...STUDENT_ACHIEVEMENTS,
+  ];
   const [index, setIndex] = useState(0);
   useEffect(() => {
     const intv = setInterval(() => {
       setIndex((idx) => (idx + 1) % students.length);
-    }, 3000);
+    }, 3500);
     return () => clearInterval(intv);
   }, [students.length]);
   const student = students[index];
   return (
-    <div className="flex flex-col justify-center items-center py-10 w-full">
+    <div className="flex flex-col justify-center items-center w-full lg:py-10">
       <AnimatePresence mode="wait">
         <motion.div
           key={student.id || index}
-          initial={{ opacity: 0, scale: 0.9, y: 30 }}
+          initial={{ opacity: 0, scale: 0.95, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.9, y: -30 }}
-          transition={{ duration: 0.6, ease: "easeInOut" }}
-          className="bg-white shadow-2xl rounded-3xl max-w-[530px] min-w-[430px] w-full h-[600px] flex flex-col items-center p-0 border-b-8 border-gold overflow-hidden"
+          exit={{ opacity: 0, scale: 0.95, y: -20 }}
+          transition={{ duration: 0.5, ease: "easeInOut" }}
+          className="relative bg-white shadow-2xl rounded-2xl lg:rounded-3xl w-full max-w-[400px] lg:max-w-[530px] lg:min-w-[430px] lg:h-[600px] flex flex-row lg:flex-col items-center border-b-4 lg:border-b-8 border-gold overflow-hidden"
         >
-         <div className="flex flex-col h-full w-full">
-           {/* Image section: 65% */}
-           <div className="flex-1 min-h-0 flex flex-col justify-center items-center py-8" style={{flexBasis: '65%', flexGrow: 1}}>
-             <div className="w-[19.2rem] h-[19.2rem] overflow-hidden border-4 border-eminence bg-gradient-to-br from-gold to-amber-300 flex items-center justify-center rounded-2xl">
-               <img src={student.image} alt={student.name} className="object-cover w-full h-full rounded-2xl" />
-             </div>
-           </div>
-           {/* Details section: 35% */}
-           <div className="flex-none flex flex-col justify-center items-center gap-2 px-8 pb-6" style={{height: '35%'}}>
-             <div className="font-bold text-2xl text-grape text-center">{student.name}</div>
-             <div className="text-base text-eminence font-semibold text-center">{student.exam}</div>
-             <div className="relative flex justify-center items-center my-1 w-full">
-               <span className="inline-block text-4xl font-extrabold bg-gradient-to-r from-gold to-amber-300 text-eminence px-10 py-5 rounded-full shadow-lg border-4 border-gold -rotate-2 uppercase tracking-tight outline-white outline outline-2 drop-shadow-lg">
-                 {student.score}
-               </span>
-               <span className="absolute right-4 -top-3 bg-gold text-eminence font-bold text-xs px-2 py-1 rounded-xl shadow-md border-2 border-white">
-                 Top Score
-               </span>
-             </div>
-           </div>
-         </div>
-       </motion.div>
-     </AnimatePresence>
-   </div>
- );
+          <span className="absolute top-2 right-2 lg:top-4 lg:right-4 z-10 bg-gold text-eminence font-bold text-[10px] lg:text-xs px-2 py-1 rounded-xl shadow-md border-2 border-white">
+            {student.tag || 'Top Score'}
+          </span>
+          {/* Photo */}
+          <div className="flex-none p-3 lg:flex-1 lg:min-h-0 lg:flex lg:flex-col lg:justify-center lg:items-center lg:py-8" style={{ flexBasis: undefined }}>
+            <div className="w-24 h-24 sm:w-28 sm:h-28 lg:w-[19.2rem] lg:h-[19.2rem] overflow-hidden border-2 lg:border-4 border-eminence bg-gradient-to-br from-gold to-amber-300 flex items-center justify-center rounded-xl lg:rounded-2xl">
+              <img src={student.image} alt={student.name} className="object-cover w-full h-full" />
+            </div>
+          </div>
+          {/* Details */}
+          <div className="flex-1 min-w-0 pr-3 pt-6 pb-3 text-left lg:flex-none lg:flex lg:flex-col lg:justify-center lg:items-center lg:gap-2 lg:px-8 lg:pt-0 lg:pb-6 lg:text-center lg:h-[35%]">
+            <div className="font-bold text-lg lg:text-2xl text-grape leading-tight truncate lg:whitespace-normal">{student.name}</div>
+            <div className="text-xs lg:text-base text-eminence font-semibold leading-snug">{student.exam}</div>
+            <div className="mt-1.5 lg:mt-1 lg:my-1">
+              <span className="inline-block text-xl lg:text-4xl font-extrabold bg-gradient-to-r from-gold to-amber-300 text-eminence px-5 py-1 lg:px-10 lg:py-5 rounded-full shadow-lg border-2 lg:border-4 border-gold lg:-rotate-2 uppercase tracking-tight lg:outline-white lg:outline lg:outline-2 lg:drop-shadow-lg">
+                {student.score}
+              </span>
+            </div>
+          </div>
+        </motion.div>
+      </AnimatePresence>
+      <div className="flex gap-1.5 mt-3 lg:hidden" aria-hidden="true">
+        {students.map((st, i) => (
+          <span key={st.id || i} className={`h-1.5 rounded-full transition-all ${i === index ? 'w-5 bg-gold' : 'w-1.5 bg-white/40'}`} />
+        ))}
+      </div>
+    </div>
+  );
 }
 
 export default Home;

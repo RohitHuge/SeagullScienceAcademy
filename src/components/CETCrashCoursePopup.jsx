@@ -31,7 +31,7 @@ export default function CETCrashCoursePopup() {
     ];
 
     return (
-        <div className="fixed top-20 right-0 scale-[0.8] md:top-6 md:right-6 z-50 origin-top-right md:scale-100 lg:top-24 lg:right-1">
+        <div className="fixed top-[4.25rem] right-2 md:top-6 md:right-6 z-50 origin-top-right lg:top-24 lg:right-1">
             <AnimatePresence mode="wait">
                 {!isExpanded ? (
                     // Collapsed State
@@ -44,34 +44,34 @@ export default function CETCrashCoursePopup() {
                         onClick={() => setIsExpanded(true)}
                         className="cursor-pointer group"
                     >
-                        <div className="w-64 sm:w-72 bg-white/95 backdrop-blur-md rounded-2xl shadow-2xl border border-yellow-400/30 p-4 sm:p-5 hover:shadow-yellow-400/20 hover:shadow-2xl transition-all duration-300">
+                        <div className="w-auto sm:w-72 bg-white/95 backdrop-blur-md rounded-full sm:rounded-2xl shadow-2xl border border-yellow-400/30 px-3 py-1.5 sm:p-5 hover:shadow-yellow-400/20 hover:shadow-2xl transition-all duration-300">
                             {/* Glow effect */}
                             <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-yellow-400/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
 
                             <div className="relative z-10">
                                 {/* Header */}
-                                <div className="flex items-start gap-2 mb-2">
-                                    <span className="text-xl sm:text-2xl">🚀</span>
+                                <div className="flex items-center sm:items-start gap-1.5 sm:gap-2 sm:mb-2">
+                                    <span className="text-base sm:text-2xl">🚀</span>
                                     <div className="flex-1">
-                                        <h3 className="text-grape font-bold text-base sm:text-lg leading-tight">
+                                        <h3 className="text-grape font-bold text-xs sm:text-lg leading-tight whitespace-nowrap">
                                             CET CRASH COURSE
-                                            <span className="block text-xs sm:text-sm font-medium text-gray-600">2025-26 Academic Year</span>
+                                            <span className="hidden sm:block text-xs sm:text-sm font-medium text-gray-600">2025-26 Academic Year</span>
                                         </h3>
                                     </div>
                                 </div>
 
                                 {/* Courses Offered Tag */}
-                                <div className="bg-blue-100 text-blue-800 text-xs font-bold px-2 py-1 rounded mb-2">
+                                <div className="hidden sm:block bg-blue-100 text-blue-800 text-xs font-bold px-2 py-1 rounded mb-2">
                                     📍 COURSES: PCM / PCB / PCMB
                                 </div>
 
                                 {/* Urgency Banner */}
-                                <div className="bg-gradient-to-r from-red-500 to-orange-500 text-white text-xs font-bold px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg text-center animate-pulse">
+                                <div className="hidden sm:block bg-gradient-to-r from-red-500 to-orange-500 text-white text-xs font-bold px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg text-center animate-pulse">
                                     LIMITED SEATS ONLY!
                                 </div>
 
                                 {/* Expand Hint */}
-                                <div className="flex items-center justify-center gap-2 mt-3 text-grape text-xs sm:text-sm font-medium">
+                                <div className="hidden sm:flex items-center justify-center gap-2 mt-3 text-grape text-xs sm:text-sm font-medium">
                                     <span>View Details & Fees</span>
                                     <svg width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2">
                                         <path d="M4 6l3 3 3-3" />
