@@ -23,7 +23,7 @@ rate-limited, expire or be revoked, so the chatbot dies after a while. Workers A
 | 0 | Decisions + baseline | ✅ (login blocker noted) | `067c771` |
 | 1 | Workers AI binding + core call (dev Worker) | ✅ | `39fdfcb` |
 | 2 | Prompt + knowledge cleanup | ✅ | `b9f7322` |
-| 3 | Safety: limits, CORS, fallback | ⬜ | – |
+| 3 | Safety: limits, CORS, fallback | ✅ | `pending` |
 | 4 | Testing / evaluation | ⬜ | – |
 | 5 | Frontend touch-ups (+ optional streaming) | ⬜ | – |
 | 6 | Production cutover | ⬜ | – |
@@ -75,12 +75,20 @@ rate-limited, expire or be revoked, so the chatbot dies after a while. Workers A
   - **For Phase 3:** the `AI_EMPTY` log dumps 300 chars of raw model output; trim/remove it. Dev server stopped (workerd killed); nothing deployed.
 
 ## Phase 3 – Safety
-- [ ] Per-IP rate limit (Workers Rate Limiting binding or KV) to protect the daily Neuron allowance.
-- [ ] Restrict CORS to `seagullacadmy.in` (+ `localhost` for dev) instead of `*`.
-- [ ] Friendly fallback reply with phone number when the AI call fails or times out.
-- [ ] Basic abuse guard: ignore empty / oversized / non-string input; strip role injection in `history`.
-- [ ] Observability: log model, latency, error type (no personal data).
+- [x] Per-IP rate limit (Workers Rate Limiting binding) to protect the daily Neuron allowance.
+- [x] Restrict CORS to `seagullacadmy.in` (+ `localhost` for dev) instead of `*`.
+- [x] Friendly fallback reply with phone number when the AI call fails or times out.
+- [x] Basic abuse guard: ignore empty / oversized / non-string input; strip role injection in `history`.
+- [x] Observability: log model, latency, error type (no personal data).
 - Notes / Results:
+  - **Rate limit binding** (both `wrangler.toml` and `wrangler.dev.toml`; docs: needs wrangler >= 4.36): `[[ratelimits]] name="RATE_LIMITER" namespace_id="1001"` (dev: `"1002"`) with `[ratelimits.simple] limit = 8, period = 60` (period may only be 10 or 60). Key = `CF-Connecting-IP`. Limit is per Cloudflare location, so it is approximate. Checked after origin/method checks but BEFORE reading the body or calling the model. Missing binding or binding error -> limiting skipped (logged), no crash. On limit: HTTP 200 `{error:"RATE_LIMITED", reply:"You're sending messages too quickly ... +91 9096705353."}` + `Retry-After: 60`. Every POST counts (even invalid ones).
+  - **Global daily valve: NOT done** (needs KV/Durable Object = extra infra). Follow-up: with 8/min/IP a few abusive IPs could still exhaust 10k Neurons (~550 chats); Workers AI on the Free plan then just errors -> the AI_ERROR fallback reply (phone number) is shown, so failure is graceful. Consider a KV counter later.
+  - **CORS:** allowed = `https://seagullacadmy.in`, `https://www.seagullacadmy.in`, `http://localhost:<port>`, `http://127.0.0.1:<port>`. Exact origin reflected with `Vary: Origin`. A browser `Origin` not on the list -> 403 (no ACAO header). No Origin header (curl/tests) allowed. Hosting platform (Pages or other) not found in README/package.json, so no `*.pages.dev` preview hosts allowed. **Owner to confirm** the final domains (and any preview/staging host) before Phase 6.
+  - **Timeout:** `env.AI.run` wrapped in 25 s `Promise.race` -> HTTP 200 `{error:"AI_TIMEOUT", reply:<fallback>}`; AI_ERROR fallback kept. Timeout logic verified with a standalone Node snippet (no test hook left in code).
+  - **Abuse guards:** body > 8 KB (Content-Length or actual bytes) -> 413; malformed JSON 400; non-string/empty message 400; history roles only `user`/`model`(->assistant), all else (incl. `system`) dropped; history = last 8 turns, each <= 500 chars, total <= 3,000 chars (oldest dropped first).
+  - **Observability:** one `console.log(JSON.stringify({event, model, status, error_type, origin_allowed, ratelimited, latency_ms}))` per request; no message text. `AI_EMPTY` now logs only result type + serialized length.
+  - **Tests** (`worker/eval/run-phase3.mjs` -> `results-phase3.json`, dev Worker via `npx wrangler@latest dev --config wrangler.dev.toml --port 8788`, 2 model calls): all PASS - allowed origin (ACAO reflected + Vary), no origin, localhost origin, disallowed origin 403, OPTIONS allowed 204 / disallowed 403, 413, malformed 400, empty 400, GET 405, rate limiter (12 rapid empty posts -> 10 were RATE_LIMITED incl. earlier counted requests; 200 + Retry-After 60). Dev server stopped.
+  - **For Phase 5:** frontend still throws on non-2xx. Real visitors only get 200 for rate-limit/AI errors, but 400/403/413/405 would show a generic error; make `askBot` read `reply` from error bodies and handle `error` codes (RATE_LIMITED could disable the send button for ~60 s). Frontend must send only `Content-Type: application/json` (other headers would fail preflight).
 
 ## Phase 4 – Testing / evaluation
 - [ ] Run the Phase 0 question set against the dev Worker; compare with the baseline.
@@ -119,3 +127,5 @@ rate-limited, expire or be revoked, so the chatbot dies after a while. Workers A
 | 2026-12-17 | Disable thinking via `chat_template_kwargs.enable_thinking=false`; AI errors return 200 + fallback reply | Reasoning ate max_tokens leaving empty content; frontend throws on non-2xx |
 | 2026-12-17 | Use `wrangler@latest` for `wrangler dev` | 4.57.0 cannot create remote preview session |
 | 2026-12-17 | Knowledge lives in `worker/knowledge.js` (imports site JSON/JS where possible); mentors follow `mentors.json` (8), site-published fees now allowed | Single source of truth; old prompt was stale (12 mentors, "no fees") |
+| 2026-12-17 | Rate limit 8 req/min/IP via Rate Limiting binding; limit/AI errors return 200 + `error` code | Protect 10k Neuron/day; frontend throws on non-2xx |
+| 2026-12-17 | CORS allowlist (seagullacadmy.in, www, localhost/127.0.0.1); bad Origin -> 403; no global daily valve yet | Pages hosting unconfirmed; valve needs KV/DO (follow-up) |

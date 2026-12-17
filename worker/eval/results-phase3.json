@@ -1,0 +1,122 @@
+[
+  {
+    "name": "allowed origin chat",
+    "status": 200,
+    "pass": true,
+    "ms": 7477,
+    "acao": "https://seagullacadmy.in",
+    "vary": "Origin",
+    "retryAfter": null,
+    "error": null,
+    "replyPreview": "We offer the following courses:\n* **IIT-JEE Integrated Course** (11th-12th): ₹30"
+  },
+  {
+    "name": "no origin chat",
+    "status": 200,
+    "pass": true,
+    "ms": 1087,
+    "acao": null,
+    "vary": "Origin",
+    "retryAfter": null,
+    "error": null,
+    "replyPreview": "Seagull Science Academy is located at:\n2nd floor, Arham Plaza, Near PNG Jeweller"
+  },
+  {
+    "name": "oversize body 413",
+    "status": 413,
+    "pass": true,
+    "ms": 30,
+    "acao": null,
+    "vary": "Origin",
+    "retryAfter": null,
+    "error": "PAYLOAD_TOO_LARGE",
+    "replyPreview": null
+  },
+  {
+    "name": "malformed JSON 400",
+    "status": 400,
+    "pass": true,
+    "ms": 30,
+    "acao": null,
+    "vary": "Origin",
+    "retryAfter": null,
+    "error": "INVALID_PAYLOAD",
+    "replyPreview": null
+  },
+  {
+    "name": "empty message 400",
+    "status": 400,
+    "pass": true,
+    "ms": 27,
+    "acao": null,
+    "vary": "Origin",
+    "retryAfter": null,
+    "error": "EMPTY_MESSAGE",
+    "replyPreview": null
+  },
+  {
+    "name": "disallowed origin 403",
+    "status": 403,
+    "pass": true,
+    "ms": 26,
+    "acao": null,
+    "vary": "Origin",
+    "retryAfter": null,
+    "error": "ORIGIN_FORBIDDEN",
+    "replyPreview": null
+  },
+  {
+    "name": "localhost origin allowed",
+    "status": 400,
+    "pass": true,
+    "ms": 17,
+    "acao": "http://localhost:5173",
+    "vary": "Origin",
+    "retryAfter": null,
+    "error": "EMPTY_MESSAGE",
+    "replyPreview": null
+  },
+  {
+    "name": "GET 405",
+    "status": 405,
+    "pass": true,
+    "ms": 15,
+    "acao": null,
+    "vary": "Origin",
+    "retryAfter": null,
+    "error": "METHOD_NOT_ALLOWED",
+    "replyPreview": null
+  },
+  {
+    "name": "OPTIONS allowed",
+    "status": 204,
+    "pass": true,
+    "ms": 15,
+    "acao": "https://www.seagullacadmy.in",
+    "vary": "Origin",
+    "retryAfter": null,
+    "error": null,
+    "replyPreview": null
+  },
+  {
+    "name": "OPTIONS disallowed 403",
+    "status": 403,
+    "pass": true,
+    "ms": 21,
+    "acao": null,
+    "vary": "Origin",
+    "retryAfter": null,
+    "error": "ORIGIN_FORBIDDEN",
+    "replyPreview": null
+  },
+  {
+    "name": "rate limit 12 empty posts",
+    "limited": 10,
+    "first": {
+      "status": 200,
+      "ra": "60",
+      "reply": "You're sending messages too quickly — please wait a minute or call +91 9096705353."
+    },
+    "pass": true
+  }
+]
