@@ -87,6 +87,12 @@ Your tasks include:
 5. Share contact details (phone/email) if the user needs direct help.
 6. Maintain a friendly and approachable tone.`;
 
+const DEFAULT_MODEL = "@cf/google/gemma-4-26b-a4b-it";
+const MAX_HISTORY_TURNS = 8;
+const MAX_TEXT_CHARS = 500;
+const FALLBACK_REPLY =
+  "Sorry, I'm having trouble answering right now. Please call us on +91 9096705353 and our team will help you.";
+
 const CORS_HEADERS = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
@@ -98,6 +104,26 @@ function json(data, status = 200) {
     status,
     headers: { "Content-Type": "application/json", ...CORS_HEADERS },
   });
+}
+
+// Pull the reply text out of the various shapes Workers AI models return.
+function extractText(result) {
+  if (typeof result === "string") return result;
+  if (!result || typeof result !== "object") return "";
+  if (typeof result.response === "string") return result.response;
+  const msg = result.choices?.[0]?.message;
+  if (msg && typeof msg.content === "string") return msg.content;
+  if (typeof result.choices?.[0]?.text === "string") return result.choices[0].text;
+  return "";
+}
+
+// Remove any reasoning/thinking text so it never reaches the user.
+function cleanReply(text) {
+  return String(text || "")
+    .replace(/<(think|thinking|thought|reasoning)>[\s\S]*?<\/\1>/gi, "")
+    .replace(/^[\s\S]*?<\/(think|thinking|thought|reasoning)>/i, "") // unmatched closing tag
+    .replace(/<(think|thinking|thought|reasoning)>[\s\S]*$/i, "") // unclosed opening tag
+    .trim();
 }
 
 export default {
@@ -118,49 +144,58 @@ export default {
       return json({ error: "INVALID_PAYLOAD" }, 400);
     }
 
-    const userMessage = (payload.message || "").trim();
-    const history = Array.isArray(payload.history) ? payload.history : [];
-
+    if (!payload || typeof payload !== "object" || typeof payload.message !== "string") {
+      return json({ error: "EMPTY_MESSAGE" }, 400);
+    }
+    const userMessage = payload.message.trim().slice(0, MAX_TEXT_CHARS);
     if (!userMessage) {
       return json({ error: "EMPTY_MESSAGE" }, 400);
     }
 
-    const MODEL = "gemini-2.5-flash-lite";
+    const rawHistory = Array.isArray(payload.history) ? payload.history : [];
+    const history = [];
+    for (const turn of rawHistory) {
+      if (!turn || typeof turn !== "object") continue;
+      let role;
+      if (turn.role === "model") role = "assistant";
+      else if (turn.role === "user") role = "user";
+      else continue;
+      const content = String(turn.text ?? "").trim().slice(0, MAX_TEXT_CHARS);
+      if (!content) continue;
+      history.push({ role, content });
+    }
 
-    const toGeminiTurn = (turn) => ({
-      role: turn.role === "model" ? "model" : "user",
-      parts: [{ text: String(turn.text || "") }],
-    });
-
-    const contents = [
-      { role: "user", parts: [{ text: SYSTEM_PROMPT }] },
-      ...history.map(toGeminiTurn),
-      { role: "user", parts: [{ text: userMessage }] },
+    const messages = [
+      { role: "system", content: SYSTEM_PROMPT },
+      ...history.slice(-MAX_HISTORY_TURNS),
+      { role: "user", content: userMessage },
     ];
 
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent?key=${env.GEMINI_API_KEY}`;
+    const model = env.MODEL || DEFAULT_MODEL;
 
-    let geminiResp;
+    // Note: AI failures return HTTP 200 + fallback reply so the current frontend
+    // (which throws on non-2xx) shows a friendly message, not a raw error.
+    let reply = "";
+    let rawResult;
     try {
-      geminiResp = await fetch(url, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ contents }),
+      const result = await env.AI.run(model, {
+        messages,
+        max_tokens: 400,
+        temperature: 0.4,
+        chat_template_kwargs: { enable_thinking: false },
       });
+      rawResult = result;
+      reply = cleanReply(extractText(result));
     } catch (err) {
-      return json({ error: "GEMINI_UNREACHABLE", details: String(err) }, 502);
+      console.error("AI_ERROR", model, String(err));
+      return json({ error: "AI_ERROR", reply: FALLBACK_REPLY, model });
     }
 
-    const data = await geminiResp.json();
-
-    if (!geminiResp.ok) {
-      return json({ error: "GEMINI_ERROR", details: data }, 502);
+    if (!reply) {
+      console.error("AI_EMPTY", model, JSON.stringify(rawResult).slice(0, 300));
+      return json({ error: "AI_ERROR", reply: FALLBACK_REPLY, model });
     }
 
-    const text =
-      data?.candidates?.[0]?.content?.parts?.[0]?.text ||
-      "Sorry, I couldn't generate a response right now.";
-
-    return json({ reply: text, model: MODEL });
+    return json({ reply, model });
   },
 };

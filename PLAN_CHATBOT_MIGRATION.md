@@ -21,7 +21,7 @@ rate-limited, expire or be revoked, so the chatbot dies after a while. Workers A
 | Phase | Scope | Status | Commit |
 |---|---|---|---|
 | 0 | Decisions + baseline | ✅ (login blocker noted) | `067c771` |
-| 1 | Workers AI binding + core call (dev Worker) | ⬜ | – |
+| 1 | Workers AI binding + core call (dev Worker) | ✅ | pending |
 | 2 | Prompt + knowledge cleanup | ⬜ | – |
 | 3 | Safety: limits, CORS, fallback | ⬜ | – |
 | 4 | Testing / evaluation | ⬜ | – |
@@ -46,12 +46,19 @@ rate-limited, expire or be revoked, so the chatbot dies after a while. Workers A
   - Deploy decision: user must confirm deploys and re-login to wrangler; Claude can run `wrangler dev`/deploy after login.
 
 ## Phase 1 – Binding + core call (deploy as a separate dev Worker)
-- [ ] Add `[ai] binding = "AI"` to a dev config (e.g. `worker/wrangler.dev.toml`, name `seagull-chatbot-dev`) so production stays untouched.
-- [ ] In `worker/index.js`: map history `model→assistant`, use a real `system` role, call `env.AI.run(MODEL, { messages, max_tokens, temperature })`, return the same `{ reply, model }` shape.
-- [ ] Trim history (last ~8 turns) and cap message length (~500 chars).
-- [ ] Keep Gemini path behind a flag/fallback during rollout (decide in Phase 0).
-- [ ] Local test with `wrangler dev` (AI binding runs remotely) + a curl request.
+- [x] Add `[ai] binding = "AI"` to a dev config (`worker/wrangler.dev.toml`, name `seagull-chatbot-dev`, `[vars] MODEL`); the same `[ai]` + `[vars]` also added to production `wrangler.toml` (production NOT deployed).
+- [x] In `worker/index.js`: map history `model→assistant`, real `system` role, `env.AI.run(env.MODEL || DEFAULT_MODEL, { messages, max_tokens: 400, temperature: 0.4, chat_template_kwargs:{enable_thinking:false} })`, same `{ reply, model }` shape. Strips `<think>`-style tags; handles `result.response` and `choices[0].message.content`.
+- [x] Trim history (last 8 turns), cap each turn and the message at 500 chars, reject empty/non-string message, ignore invalid roles.
+- [x] Gemini path: dropped — key dead, see Phase 0 (code removed).
+- [x] Local test with `wrangler dev` (AI binding remote) + curl.
 - Notes / Results:
+  - **Wrangler version:** installed 4.57.0 `wrangler dev` fails with "Could not create remote preview session on your account" (edge-preview call). `npx wrangler@latest dev` (4.175.0) works; use it for dev (no deploy involved). Login/AI permission are fine.
+  - **Raw model response shape (OpenAI-style):** `{id, object:"chat.completion", model:"@cf/google/gemma-4-26b-a4b-it-external", choices:[{message:{role:"assistant", content:"...", reasoning_content:"..."}}]}`. NOT `result.response`.
+  - **Reasoning quirk:** by default the model thinks into `message.reasoning_content` and that consumed all 400 `max_tokens`, leaving `content: ""` (user would get nothing). Fix: pass `chat_template_kwargs: { enable_thinking: false }` -> `content` filled, reasoning_content absent. Code only ever reads `content`, so reasoning can never leak; empty content -> friendly fallback.
+  - **Latency:** ~6.5-7.5 s per reply (long answers, ~250-350 tokens), 0.02 s for validation errors. Replies are verbose (full course lists, apply steps) -> Phase 2 should enforce "short answers"; also reduces latency/Neurons.
+  - **Tests (7 model calls total incl. 3 failed ones before the fix):** English question OK; Hindi question answered in Hindi (but claimed my question had a typo - possibly Git Bash/curl encoding of the Devanagari input, re-test in Phase 4 from a proper client); 2-turn history OK (used context, correctly said it has no batch timings and gave phones); empty message -> 400 `EMPTY_MESSAGE`; GET -> 405. No reasoning text seen in any reply.
+  - **Error handling:** AI failure/empty output returns HTTP **200** `{error:"AI_ERROR", reply:<friendly fallback with +91 9096705353>, model}` because the current frontend throws on non-2xx; Phase 3/5 may revisit.
+  - Dev server stopped after tests. Nothing deployed.
 
 ## Phase 2 – Prompt + knowledge cleanup
 - [ ] Move facts (courses, mentors, timings, contact) into one data module consumed by the Worker; sync mentors with `src/data/mentors.json`.
@@ -102,3 +109,5 @@ rate-limited, expire or be revoked, so the chatbot dies after a while. Workers A
 |---|---|---|
 | 2026-12-17 | Primary model `@cf/google/gemma-4-26b-a4b-it`; alternative `@cf/meta/llama-3.3-70b-instruct-fp8-fast` | Low Neuron cost, multilingual family, good quality; confirm in Phase 4 |
 | 2026-12-17 | Live Gemini key is invalid (401), so no Gemini fallback is worth keeping | Baseline run: 15/15 failed |
+| 2026-12-17 | Disable thinking via `chat_template_kwargs.enable_thinking=false`; AI errors return 200 + fallback reply | Reasoning ate max_tokens leaving empty content; frontend throws on non-2xx |
+| 2026-12-17 | Use `wrangler@latest` for `wrangler dev` | 4.57.0 cannot create remote preview session |
