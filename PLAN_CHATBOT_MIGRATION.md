@@ -26,7 +26,7 @@ rate-limited, expire or be revoked, so the chatbot dies after a while. Workers A
 | 3 | Safety: limits, CORS, fallback | ✅ | `29d0335` |
 | 4 | Testing / evaluation | ✅ | `dc386c9` |
 | 5 | Frontend touch-ups (+ optional streaming) | ⬜ | – |
-| 6 | Production cutover | ⬜ | – |
+| 6 | Production cutover | 🔄 Worker deployed; website merge + UI test pending | – |
 | 7 | Cleanup + docs | ⬜ | – |
 
 ---
@@ -112,11 +112,15 @@ rate-limited, expire or be revoked, so the chatbot dies after a while. Workers A
 - Notes / Results:
 
 ## Phase 6 – Production cutover
-- [ ] Deploy to `seagull-chatbot` (user confirms the deploy).
-- [ ] Smoke test live from the real site (desktop + mobile).
-- [ ] Keep Gemini fallback for ~1 week; watch observability logs and Neuron usage.
+- [x] Deploy to `seagull-chatbot` (user confirmed 2026-12-17). Version `583a7f13-8c0c-4969-971e-31c43c6058c7`; previous (Gemini) version `9249de37-47d4-460e-9aa0-8ca5d2f8f99d` = rollback point.
+- [~] Smoke test: Worker tested live with curl (6/6 pass, see Notes). Still TODO: test from the real website UI on desktop + phone after the frontend (Phase 5) is merged.
+- [~] Gemini fallback DROPPED (key dead). Still TODO: watch observability logs + Neuron usage for ~1 week.
 - [ ] Update the hardcoded fallback URL in `chatbot.js` only if the Worker name/URL changes.
 - Notes / Results:
+  - Deployed 2026-12-17 with `wrangler@latest deploy` (dry-run first: bindings AI, RATE_LIMITER 8/60s, MODEL var all recognised).
+  - Live smoke test (curl): live-site origin -> 200 English fee answer (matches site); pages.dev origin -> 200 Marathi answer; evil origin -> 403 ORIGIN_FORBIDDEN; preflight -> 204 with ACAO; empty message -> 400; GET -> 405. Latency 3-4.6 s.
+  - The currently live website still uses the old `chatbot.js` (works unchanged: same URL + `{reply}` shape). Phase 5 improves error/rate-limit handling.
+  - Rollback: `npx wrangler@latest rollback 9249de37-47d4-460e-9aa0-8ca5d2f8f99d` (old Gemini version, whose key is dead — only useful for debugging).
 
 ## Phase 7 – Cleanup + docs
 - [ ] Remove Gemini code, the `GEMINI_API_KEY` secret (`wrangler secret delete`) and `src/appwriteFunction/` leftovers related to the old chatbot.
